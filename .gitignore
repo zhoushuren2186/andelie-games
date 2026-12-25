@@ -1,0 +1,14 @@
+# 密钥与私人文件，绝不进公共库
+.env
+*.env
+*token*
+*secret*
+*password*
+*.key
+*.pem
+id_rsa*
+credentials*
+*.yaml.bak
+__pycache__/
+node_modules/
+.DS_Store
