@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>卡丁漂移 · KART DRIFT</title>
+  <style id="standalone-css">
+:root {
+  --background: #0b1120;
+  --card: #131c31;
+  --border: rgba(148, 163, 184, 0.24);
+  --foreground: #f1f5f9;
+  --muted-foreground: #94a3b8;
+  --primary: #38bdf8;
+  --primary-foreground: #0f172a;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+  padding: 0;
+}
+button, input { font-family: inherit; font-size: inherit; color: inherit; background: transparent; border: 0; padding: 0; margin: 0; }
+h1, h2, h3, p { margin: 0; }
+a.hub-link {
+  text-decoration: none;
+  color: var(--muted-foreground);
+  border: 1px solid var(--border);
+  background: var(--background);
+  padding: 0.22rem 0.45rem;
+  border-radius: 0.375rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  flex-shrink: 0;
+}
+a.hub-link:hover { opacity: 0.85; color: var(--foreground); }
+
+.absolute{position:absolute}
+.active\:bg-\[\#0284c7\]:active{background-color:#0284c7}
+.active\:scale-95:active{transform:scale(0.95)}
+.active\:shadow-none:active{box-shadow:none}
+.active\:text-white:active{color:#ffffff}
+.active\:translate-y-\[1px\]:active{transform:translateY(1px)}
+.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+.backdrop-blur-\[2px\]{backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+.bg-\[\#0284c7\]{background-color:#0284c7}
+.bg-\[\#0f172a\]\/90{background-color:rgba(15,23,42,0.9)}
+.bg-\[\#1e3a5f\]{background-color:#1e3a5f}
+.bg-\[\#38bdf8\]{background-color:#38bdf8}
+.bg-\[\#f97316\]{background-color:#f97316}
+.bg-\[\#facc15\]{background-color:#facc15}
+.bg-\[\#facc15\]\/25{background-color:rgba(250,204,21,0.25)}
+.bg-\[var\(--background\)\]{background-color:var(--background)}
+.bg-\[var\(--card\)\]{background-color:var(--card)}
+.bg-black\/45{background-color:rgba(0,0,0,0.45)}
+.bg-black\/55{background-color:rgba(0,0,0,0.55)}
+.bg-black\/65{background-color:rgba(0,0,0,0.65)}
+.bg-black\/72{background-color:rgba(0,0,0,0.72)}
+.bg-gradient-to-b{background-image:linear-gradient(to bottom,var(--tw-grad-from),var(--tw-grad-via,transparent),var(--tw-grad-to))}
+.bg-gradient-to-r{background-image:linear-gradient(to right,var(--tw-grad-from),var(--tw-grad-via,transparent),var(--tw-grad-to))}
+.bg-white\/15{background-color:rgba(255,255,255,0.15)}
+.border{border-width:1px;border-style:solid}
+.border-\[\#38bdf8\]\/60{border-color:rgba(56,189,248,0.6)}
+.border-\[\#7dd3fc\]{border-color:#7dd3fc}
+.border-\[\#fdba74\]{border-color:#fdba74}
+.border-\[\#fde047\]\/60{border-color:rgba(253,224,71,0.6)}
+.border-\[\#fef08a\]{border-color:#fef08a}
+.border-\[var\(--border\)\]{border-color:var(--border)}
+.border-b{border-bottom-width:1px;border-bottom-style:solid}
+.border-t{border-top-width:1px;border-top-style:solid}
+.border-white\/15{border-color:rgba(255,255,255,0.15)}
+.border-white\/20{border-color:rgba(255,255,255,0.2)}
+.border-white\/25{border-color:rgba(255,255,255,0.25)}
+.border-white\/70{border-color:rgba(255,255,255,0.7)}
+.bottom-2{bottom:0.5rem}
+.box-border{box-sizing:border-box}
+.cursor-pointer{cursor:pointer}
+.disabled\:opacity-40:disabled{opacity:0.4}
+.drop-shadow{filter:drop-shadow(0 1px 2px rgba(0,0,0,0.35))}
+.drop-shadow-\[0_1px_2px_rgba\(0\,0\,0\,0\.85\)\]{filter:drop-shadow(0 1px 2px rgba(0,0,0,0.85))}
+.drop-shadow-\[0_3px_0_\#0284c7\]{filter:drop-shadow(0 3px 0 #0284c7)}
+.drop-shadow-\[0_3px_0_rgba\(0\,0\,0\,0\.8\)\]{filter:drop-shadow(0 3px 0 rgba(0,0,0,0.8))}
+.duration-75{transition-duration:75ms}
+.flex{display:flex}
+.flex-1{flex:1 1 0%}
+.flex-col{flex-direction:column}
+.font-black{font-weight:900}
+.font-bold{font-weight:700}
+.font-medium{font-weight:500}
+.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}
+.font-semibold{font-weight:600}
+.from-\[\#0c4a6e\]\/55{--tw-grad-from:rgba(12,74,110,0.55);--tw-grad-via:rgba(12,74,110,0.55)}
+.from-\[\#38bdf8\]{--tw-grad-from:#38bdf8;--tw-grad-via:#38bdf8}
+.gap-1{gap:0.25rem}
+.gap-1\.5{gap:0.375rem}
+.gap-2{gap:0.5rem}
+.gap-2\.5{gap:0.625rem}
+.grid{display:grid}
+.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.h-12{height:3rem}
+.h-2{height:0.5rem}
+.h-8{height:2rem}
+.h-\[100dvh\]{height:100dvh}
+.h-full{height:100%}
+.hidden{display:none}
+.hover\:bg-\[\#7dd3fc\]:hover{background-color:#7dd3fc}
+.hover\:bg-\[\#fde047\]:hover{background-color:#fde047}
+.hover\:bg-black\/65:hover{background-color:rgba(0,0,0,0.65)}
+.hover\:bg-white\/25:hover{background-color:rgba(255,255,255,0.25)}
+.hover\:opacity-80:hover{opacity:0.8}
+.inline-flex{display:inline-flex}
+.inset-0{inset:0}
+.inset-x-0{left:0;right:0}
+.items-baseline{align-items:baseline}
+.items-center{align-items:center}
+.items-end{align-items:flex-end}
+.items-start{align-items:flex-start}
+.justify-between{justify-content:space-between}
+.justify-center{justify-content:center}
+.leading-none{line-height:1}
+.leading-relaxed{line-height:1.625}
+.left-0{left:0}
+.max-h-\[840px\]{max-height:840px}
+.max-w-\[260px\]{max-width:260px}
+.max-w-\[290px\]{max-width:290px}
+.max-w-\[460px\]{max-width:460px}
+.mb-1{margin-bottom:0.25rem}
+.mb-1\.5{margin-bottom:0.375rem}
+.mb-2{margin-bottom:0.5rem}
+.mb-2\.5{margin-bottom:0.625rem}
+.mb-3{margin-bottom:0.75rem}
+.mb-4{margin-bottom:1rem}
+.mb-5{margin-bottom:1.25rem}
+.min-h-0{min-height:0}
+.min-w-0{min-width:0}
+.ml-0\.5{margin-left:0.125rem}
+.mt-1{margin-top:0.25rem}
+.mt-3\.5{margin-top:0.875rem}
+.overflow-hidden{overflow:hidden}
+.p-1\.5{padding:0.375rem}
+.p-3\.5{padding:0.875rem}
+.pointer-events-none{pointer-events:none}
+.pt-2{padding-top:0.5rem}
+.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}
+.px-2{padding-left:0.5rem;padding-right:0.5rem}
+.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}
+.px-3{padding-left:0.75rem;padding-right:0.75rem}
+.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}
+.px-4{padding-left:1rem;padding-right:1rem}
+.px-5{padding-left:1.25rem;padding-right:1.25rem}
+.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}
+.py-1{padding-top:0.25rem;padding-bottom:0.25rem}
+.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}
+.py-2{padding-top:0.5rem;padding-bottom:0.5rem}
+.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}
+.py-3{padding-top:0.75rem;padding-bottom:0.75rem}
+.relative{position:relative}
+.right-0{right:0}
+.right-2\.5{right:0.625rem}
+.rounded{border-radius:0.25rem}
+.rounded-2xl{border-radius:1rem}
+.rounded-full{border-radius:9999px}
+.rounded-lg{border-radius:0.5rem}
+.rounded-md{border-radius:0.375rem}
+.rounded-xl{border-radius:0.75rem}
+.shadow{box-shadow:0 1px 3px rgba(0,0,0,0.25),0 1px 2px rgba(0,0,0,0.18)}
+.shadow-\[0_3px_0_\#075985\]{box-shadow:0 3px 0 #075985}
+.shadow-\[0_3px_0_\#a16207\]{box-shadow:0 3px 0 #a16207}
+.shadow-\[0_3px_0_\#c2410c\]{box-shadow:0 3px 0 #c2410c}
+.shadow-\[0_4px_0_\#a16207\]{box-shadow:0 4px 0 #a16207}
+.shadow-lg{box-shadow:0 10px 25px -5px rgba(0,0,0,0.45),0 8px 10px -6px rgba(0,0,0,0.35)}
+.shrink-0{flex-shrink:0}
+.space-y-1\.5 > :not(:first-child){margin-top:0.375rem}
+.tabular-nums{font-variant-numeric:tabular-nums}
+.text-2xl{font-size:1.5rem;line-height:2rem}
+.text-3xl{font-size:1.875rem;line-height:2.25rem}
+.text-5xl{font-size:3rem;line-height:1}
+.text-\[\#0f172a\]{color:#0f172a}
+.text-\[\#7dd3fc\]{color:#7dd3fc}
+.text-\[\#bae6fd\]{color:#bae6fd}
+.text-\[\#f87171\]{color:#f87171}
+.text-\[\#fde047\]{color:#fde047}
+.text-\[var\(--foreground\)\]{color:var(--foreground)}
+.text-base{font-size:1rem;line-height:1.5rem}
+.text-center{text-align:center}
+.text-right{text-align:right}
+.text-sm{font-size:0.875rem;line-height:1.25rem}
+.text-white{color:#ffffff}
+.text-white\/30{color:rgba(255,255,255,0.3)}
+.text-white\/75{color:rgba(255,255,255,0.75)}
+.text-white\/80{color:rgba(255,255,255,0.8)}
+.text-white\/85{color:rgba(255,255,255,0.85)}
+.text-white\/90{color:rgba(255,255,255,0.9)}
+.text-xl{font-size:1.25rem;line-height:1.75rem}
+.text-xs{font-size:0.75rem;line-height:1rem}
+.to-\[\#0f172a\]\/85{--tw-grad-to:rgba(15,23,42,0.85)}
+.to-\[\#fde047\]{--tw-grad-to:#fde047}
+.top-0{top:0}
+.top-\[26\%\]{top:26%}
+.tracking-\[0\.14em\]{letter-spacing:0.14em}
+.tracking-\[0\.25em\]{letter-spacing:0.25em}
+.tracking-\[0\.3em\]{letter-spacing:0.3em}
+.tracking-wider{letter-spacing:0.05em}
+.tracking-widest{letter-spacing:0.1em}
+.transition{transition-property:color,background-color,border-color,opacity,box-shadow,transform;transition-duration:150ms}
+.transition-all{transition-property:all;transition-duration:150ms}
+.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.via-\[\#0f172a\]\/55{--tw-grad-via:rgba(15,23,42,0.55)}
+.w-16{width:4rem}
+.w-44{width:11rem}
+.w-48{width:12rem}
+.w-8{width:2rem}
+.w-full{width:100%}
+@media (min-width: 640px){
+.sm\:p-3{padding:0.75rem}
+.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}
+}
+</style>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+      overscroll-behavior: none;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    canvas {
+      touch-action: none;
+      display: block;
+    }
+    @keyframes popIn {
+      0% { transform: scale(1.7); opacity: 0; }
+      30% { transform: scale(1); opacity: 1; }
+      100% { transform: scale(0.95); opacity: 1; }
+    }
+    .pop-in { animation: popIn 0.35s ease-out; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased flex flex-col items-center justify-center h-[100dvh] w-full p-1.5 sm:p-3 box-border">
+
+  <!-- Frame -->
+  <div class="w-full max-w-[460px] h-full max-h-[840px] flex flex-col rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-lg overflow-hidden min-h-0">
+
+    <!-- Header -->
+    <header class="flex items-center justify-between px-3 py-1.5 border-b border-[var(--border)] text-xs shrink-0 gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <a href="../index.html" class="hub-link" title="返回游戏大厅">← 大厅</a>
+        <span class="font-mono font-bold tracking-wider px-1.5 py-0.5 rounded bg-[#0284c7] text-white shrink-0">KART</span>
+        <span class="font-semibold truncate text-[var(--foreground)]">卡丁漂移</span>
+      </div>
+      <div class="flex items-center gap-2 font-mono tabular-nums shrink-0">
+        <button id="btnSound" type="button"
+          class="px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:opacity-80 active:scale-95 transition text-xs font-medium cursor-pointer">
+          音效:开
+        </button>
+        <button id="btnPause" type="button"
+          class="px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:opacity-80 active:scale-95 transition text-xs font-medium cursor-pointer">
+          暂停
+        </button>
+      </div>
+    </header>
+
+    <!-- Canvas Area -->
+    <div id="stageWrap" class="relative flex-1 w-full min-h-0 overflow-hidden bg-[#1e3a5f]">
+      <canvas id="gameCanvas" class="w-full h-full"></canvas>
+
+      <!-- Active Race HUD -->
+      <div id="hudOverlay" class="pointer-events-none absolute top-0 left-0 right-0 flex items-start justify-between px-2.5 pt-2 font-mono tabular-nums hidden">
+        <div class="flex flex-col gap-1 drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]">
+          <div class="flex items-baseline gap-1.5">
+            <span id="hudPos" class="text-2xl font-black text-[#fde047] leading-none">1</span>
+            <span class="text-xs font-bold text-white/90">/ 4 名</span>
+          </div>
+          <div class="flex items-center gap-1.5 text-xs">
+            <span id="hudLap" class="px-1.5 py-0.5 rounded bg-black/55 text-[#7dd3fc] font-bold">圈 1/3</span>
+            <span id="hudTimer" class="px-1.5 py-0.5 rounded bg-black/55 text-white font-bold">00:00.0</span>
+          </div>
+        </div>
+
+        <!-- N2O cards & Item slot -->
+        <div class="flex flex-col items-end gap-1">
+          <div id="itemSlots" class="flex items-center gap-1"></div>
+          <div class="flex items-center gap-1 bg-black/55 rounded-full px-2 py-0.5 border border-white/15">
+            <span class="text-xs text-[#bae6fd] font-bold">集气</span>
+            <div class="w-16 h-2 rounded-full bg-white/15 overflow-hidden">
+              <div id="hudCharge" class="h-full bg-gradient-to-r from-[#38bdf8] to-[#fde047] transition-all duration-75" style="width:0%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Speedometer Badge -->
+      <div id="speedBadge" class="pointer-events-none absolute bottom-2 right-2.5 px-2 py-1 rounded-lg bg-black/55 border border-white/15 font-mono tabular-nums text-right hidden">
+        <span id="hudSpeed" class="text-base font-black text-white leading-none">0</span>
+        <span class="text-xs text-[#fde047] font-bold ml-0.5">km/h</span>
+      </div>
+
+      <!-- Countdown / Toast -->
+      <div id="centerBanner" class="pointer-events-none absolute inset-x-0 top-[26%] flex flex-col items-center justify-center hidden">
+        <div id="bannerTitle" class="font-mono font-black text-5xl text-[#fde047] drop-shadow-[0_3px_0_rgba(0,0,0,0.8)] pop-in">3</div>
+        <div id="bannerSub" class="text-xs font-bold text-white px-2.5 py-0.5 rounded-full bg-black/55 mt-1 hidden"></div>
+      </div>
+
+      <!-- Title Overlay -->
+      <div id="titleOverlay" class="absolute inset-0 flex flex-col items-center justify-center px-4 text-center bg-gradient-to-b from-[#0c4a6e]/55 via-[#0f172a]/55 to-[#0f172a]/85">
+        <div class="mb-1.5 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-black/45 border border-[#38bdf8]/60 text-[#7dd3fc] text-xs font-mono tracking-wider">
+          DRIFT · BOOST · RACE
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-black tracking-[0.14em] text-white drop-shadow-[0_3px_0_#0284c7]">
+          卡丁漂移
+        </h1>
+        <div class="font-mono text-xs tracking-[0.3em] text-[#fde047] mt-1 mb-4 drop-shadow">
+          KART DRIFT CHAMPION
+        </div>
+
+        <!-- Mode -->
+        <div class="w-full max-w-[290px] mb-2.5">
+          <div class="text-xs text-white/80 mb-1">游戏模式</div>
+          <div class="grid grid-cols-2 gap-1.5" id="modePicker">
+            <button data-mode="speed" type="button" class="mode-btn py-1.5 rounded-lg text-xs font-bold border transition cursor-pointer">竞速模式</button>
+            <button data-mode="item" type="button" class="mode-btn py-1.5 rounded-lg text-xs font-bold border transition cursor-pointer">道具模式</button>
+          </div>
+        </div>
+
+        <!-- Track -->
+        <div class="w-full max-w-[290px] mb-2.5">
+          <div class="text-xs text-white/80 mb-1">选择赛道</div>
+          <div class="grid grid-cols-2 gap-1.5" id="trackPicker">
+            <button data-track="0" type="button" class="track-btn py-1.5 rounded-lg text-xs font-bold border transition cursor-pointer">滨海环道</button>
+            <button data-track="1" type="button" class="track-btn py-1.5 rounded-lg text-xs font-bold border transition cursor-pointer">冰霜雪谷</button>
+          </div>
+        </div>
+
+        <!-- Kart color -->
+        <div class="w-full max-w-[290px] mb-4">
+          <div class="text-xs text-white/80 mb-1">选择赛车</div>
+          <div class="grid grid-cols-3 gap-1.5" id="kartPicker">
+            <button data-kart="0" type="button" class="kart-btn py-1.5 rounded-lg text-xs font-bold border transition cursor-pointer">爆裂蓝</button>
+            <button data-kart="1" type="button" class="kart-btn py-1.5 rounded-lg text-xs font-bold border transition cursor-pointer">尖锋红</button>
+            <button data-kart="2" type="button" class="kart-btn py-1.5 rounded-lg text-xs font-bold border transition cursor-pointer">棉花黄</button>
+          </div>
+        </div>
+
+        <button id="btnStart" type="button"
+          class="w-48 py-3 rounded-xl font-bold text-base tracking-widest bg-[#facc15] hover:bg-[#fde047] active:scale-95 text-[#0f172a] shadow-[0_4px_0_#a16207] transition cursor-pointer">
+          准备开跑
+        </button>
+
+        <div class="mt-3.5 text-xs text-white/75 leading-relaxed max-w-[290px]">
+          转弯时按住 <b>漂移</b> 擦出火花集气 · 松开触发小喷<br />
+          集满后点 <b>氮气/道具</b> 喷射超车（自动油门）
+        </div>
+      </div>
+
+      <!-- Pause Overlay -->
+      <div id="pauseOverlay" class="absolute inset-0 flex flex-col items-center justify-center bg-black/65 backdrop-blur-[2px] hidden">
+        <div class="text-2xl font-black tracking-[0.25em] text-white mb-5">已暂停</div>
+        <div class="flex flex-col gap-2.5 w-44">
+          <button id="btnResume" type="button"
+            class="py-2.5 rounded-xl font-bold text-sm bg-[#38bdf8] text-[#0f172a] hover:bg-[#7dd3fc] active:scale-95 transition cursor-pointer">
+            继续比赛
+          </button>
+          <button id="btnMenuFromPause" type="button"
+            class="py-2 rounded-xl font-bold text-sm bg-white/15 text-white border border-white/25 hover:bg-white/25 active:scale-95 transition cursor-pointer">
+            返回选车
+          </button>
+        </div>
+      </div>
+
+      <!-- Finish Overlay -->
+      <div id="finishOverlay" class="absolute inset-0 flex flex-col items-center justify-center px-5 bg-black/72 backdrop-blur-[2px] hidden">
+        <div id="finBadge" class="px-3 py-0.5 rounded-full bg-[#facc15]/25 border border-[#fde047]/60 text-[#fde047] font-mono text-xs tracking-widest mb-2">
+          FINISH!
+        </div>
+        <div id="finRank" class="text-3xl font-black tracking-wider text-white mb-3">第 1 名！</div>
+
+        <div class="w-full max-w-[260px] rounded-xl bg-[#0f172a]/90 border border-white/15 p-3.5 mb-4 font-mono tabular-nums text-xs space-y-1.5" id="finBoard">
+        </div>
+
+        <div class="flex gap-2.5 w-full max-w-[260px]">
+          <button id="btnRetry" type="button"
+            class="flex-1 py-2.5 rounded-xl font-bold text-sm bg-[#facc15] hover:bg-[#fde047] active:scale-95 text-[#0f172a] shadow-[0_3px_0_#a16207] transition cursor-pointer">
+            再来一局
+          </button>
+          <button id="btnMenu" type="button"
+            class="px-4 py-2.5 rounded-xl font-bold text-sm bg-white/15 text-white border border-white/25 hover:bg-white/25 active:scale-95 transition cursor-pointer">
+            选车
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Touch Controls -->
+    <footer class="flex items-center justify-between gap-2 px-2.5 py-2 border-t border-[var(--border)] bg-[var(--card)] shrink-0">
+      <div class="flex items-center gap-1.5">
+        <button id="btnLeft" type="button"
+          class="w-16 h-12 rounded-xl border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] font-black text-xl active:bg-[#0284c7] active:text-white active:scale-95 transition flex items-center justify-center cursor-pointer"
+          aria-label="左转">◀</button>
+        <button id="btnRight" type="button"
+          class="w-16 h-12 rounded-xl border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] font-black text-xl active:bg-[#0284c7] active:text-white active:scale-95 transition flex items-center justify-center cursor-pointer"
+          aria-label="右转">▶</button>
+      </div>
+
+      <div class="flex items-center gap-1.5">
+        <button id="btnDrift" type="button"
+          class="h-12 px-3.5 rounded-xl font-black text-xs tracking-wider bg-[#f97316] text-white shadow-[0_3px_0_#c2410c] active:translate-y-[1px] active:shadow-none transition cursor-pointer">
+          漂移
+        </button>
+        <button id="btnUse" type="button"
+          class="h-12 px-3.5 rounded-xl font-black text-xs tracking-wider bg-[#0284c7] text-white shadow-[0_3px_0_#075985] active:translate-y-[1px] active:shadow-none disabled:opacity-40 transition cursor-pointer">
+          氮气
+        </button>
+      </div>
+    </footer>
+  </div>
+
+<script>
+(() => {
+  'use strict';
+
+  // ==================== TRACK DEFINITIONS ====================
+  const LAPS = 3;
+  const TRACKS = [
+    {
+      name: '滨海环道',
+      bg: '#228b4c',
+      bgAlt: '#1e7d44',
+      road: '#475569',
+      roadBorder: '#e2e8f0',
+      curbA: '#ef4444',
+      curbB: '#f8fafc',
+      water: '#0284c7',
+      tree: '#15803d',
+      treeHi: '#4ade80',
+      width: 155,
+      // Closed clockwise circuit coordinates
+      pts: [
+        [0, 320], [260, 320], [500, 300], [640, 170],
+        [630, -30], [490, -170], [290, -180], [180, -80],
+        [40, -190], [-180, -310], [-460, -290], [-610, -140],
+        [-580, 90], [-420, 260], [-230, 320]
+      ],
+      boosts: [4, 24, 46, 70],
+      items: [12, 34, 58, 82]
+    },
+    {
+      name: '冰霜雪谷',
+      bg: '#cbd5e1',
+      bgAlt: '#b8c8dc',
+      road: '#334155',
+      roadBorder: '#bae6fd',
+      curbA: '#0284c7',
+      curbB: '#f0f9ff',
+      water: '#38bdf8',
+      tree: '#0f766e',
+      treeHi: '#f1f5f9',
+      width: 148,
+      pts: [
+        [0, 340], [310, 340], [580, 260], [670, 50],
+        [540, -140], [340, -280], [120, -230], [10, -70],
+        [-140, -220], [-360, -320], [-610, -210], [-670, 10],
+        [-520, 160], [-380, 290], [-200, 340]
+      ],
+      boosts: [6, 28, 52, 76],
+      items: [14, 38, 62, 86]
+    }
+  ];
+
+  const KARTS = [
+    { name: '爆裂蓝', body: '#0284c7', hi: '#7dd3fc', helmet: '#f8fafc', visor: '#0f172a' },
+    { name: '尖锋红', body: '#ef4444', hi: '#fca5a5', helmet: '#fde047', visor: '#0f172a' },
+    { name: '棉花黄', body: '#facc15', hi: '#fef08a', helmet: '#fb7185', visor: '#0f172a' },
+    { name: '暗夜紫', body: '#9333ea', hi: '#d8b4fe', helmet: '#a3e635', visor: '#0f172a' }
+  ];
+
+  const ITEM_META = {
+    nitro: { label: 'N2O', icon: '⚡', color: '#0284c7' },
+    missile: { label: '导弹', icon: '🚀', color: '#dc2626' },
+    banana: { label: '香蕉', icon: '🍌', color: '#ca8a04' },
+    shield: { label: '护盾', icon: '🛡', color: '#2563eb' }
+  };
+
+  let selMode = 'item'; // speed | item
+  let selTrack = 0;
+  let selKart = 0;
+
+  // ==================== SPLINE BUILDER ====================
+  function catmullRom(p0, p1, p2, p3, t) {
+    const t2 = t * t, t3 = t2 * t;
+    return [
+      0.5 * ((2 * p1[0]) + (-p0[0] + p2[0]) * t + (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * t2 + (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * t3),
+      0.5 * ((2 * p1[1]) + (-p0[1] + p2[1]) * t + (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t2 + (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * t3)
+    ];
+  }
+
+  let trackNodes = [];
+  let boostPads = [];
+  let itemBoxes = [];
+  let scenery = [];
+
+  function buildTrack(idx) {
+    const tr = TRACKS[idx];
+    const pts = tr.pts;
+    const sub = 6;
+    trackNodes = [];
+    for (let i = 0; i < pts.length; i++) {
+      const p0 = pts[(i - 1 + pts.length) % pts.length];
+      const p1 = pts[i];
+      const p2 = pts[(i + 1) % pts.length];
+      const p3 = pts[(i + 2) % pts.length];
+      for (let s = 0; s < sub; s++) {
+        const pt = catmullRom(p0, p1, p2, p3, s / sub);
+        trackNodes.push({ x: pt[0], y: pt[1] });
+      }
+    }
+    const N = trackNodes.length;
+    for (let i = 0; i < N; i++) {
+      const next = trackNodes[(i + 1) % N];
+      trackNodes[i].ang = Math.atan2(next.y - trackNodes[i].y, next.x - trackNodes[i].x);
+    }
+    boostPads = tr.boosts.map(i => {
+      const n = trackNodes[i % N];
+      return { x: n.x, y: n.y, ang: n.ang };
+    });
+    itemBoxes = tr.items.flatMap(i => {
+      const n = trackNodes[i % N];
+      const nx = -Math.sin(n.ang), ny = Math.cos(n.ang);
+      return [-36, 0, 36].map(off => ({
+        x: n.x + nx * off, y: n.y + ny * off, respawn: 0
+      }));
+    });
+    // Decor trees well outside track width
+    scenery = [];
+    for (let i = 0; i < 64; i++) {
+      const x = (Math.random() - 0.5) * 1850;
+      const y = (Math.random() - 0.5) * 1150;
+      const nearest = findNearestNode(x, y);
+      if (nearest.dist > tr.width * 0.85) {
+        scenery.push({ x, y, r: 18 + Math.random() * 14 });
+      }
+    }
+  }
+
+  function findNearestNode(x, y) {
+    let bestI = 0, bestD = Infinity;
+    for (let i = 0; i < trackNodes.length; i++) {
+      const dx = x - trackNodes[i].x;
+      const dy = y - trackNodes[i].y;
+      const d = dx * dx + dy * dy;
+      if (d < bestD) { bestD = d; bestI = i; }
+    }
+    return { index: bestI, dist: Math.sqrt(bestD), node: trackNodes[bestI] };
+  }
+
+  // ==================== AUDIO ====================
+  class KartAudio {
+    constructor() {
+      this.ctx = null;
+      this.enabled = true;
+      this.osc = null;
+      this.gain = null;
+    }
+    unlock() {
+      if (!this.ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        this.ctx = new AC();
+      }
+      if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+      if (!this.osc && this.ctx) {
+        this.osc = this.ctx.createOscillator();
+        this.gain = this.ctx.createGain();
+        const f = this.ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 360;
+        this.osc.type = 'sawtooth';
+        this.osc.frequency.value = 70;
+        this.gain.gain.value = 0;
+        this.osc.connect(f); f.connect(this.gain); this.gain.connect(this.ctx.destination);
+        this.osc.start();
+      }
+    }
+    engine(spdRatio, active, boosting, drifting) {
+      if (!this.osc || !this.gain || !this.ctx) return;
+      const now = this.ctx.currentTime;
+      if (!this.enabled || !active || this.ctx.state !== 'running') {
+        this.gain.gain.setTargetAtTime(0, now, 0.05);
+        return;
+      }
+      this.osc.frequency.setTargetAtTime(65 + spdRatio * 95 + (boosting ? 45 : 0) + (drifting ? 16 : 0), now, 0.04);
+      this.gain.gain.setTargetAtTime(0.022 + spdRatio * 0.014, now, 0.05);
+    }
+    tone(f1, f2, dur, type = 'triangle', vol = 0.055) {
+      if (!this.enabled || !this.ctx || this.ctx.state !== 'running') return;
+      const now = this.ctx.currentTime;
+      const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+      o.type = type; o.frequency.setValueAtTime(f1, now);
+      if (f2) o.frequency.exponentialRampToValueAtTime(Math.max(30, f2), now + dur);
+      g.gain.setValueAtTime(vol, now); g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+      o.connect(g); g.connect(this.ctx.destination);
+      o.start(now); o.stop(now + dur + 0.01);
+    }
+    beep(hi = false) { this.tone(hi ? 880 : 440, hi ? 1046 : 440, hi ? 0.25 : 0.12, 'square', 0.06); }
+    boost() { this.tone(240, 720, 0.22, 'sawtooth', 0.055); }
+    spark(lv) { this.tone(lv === 2 ? 988 : 740, lv === 2 ? 1318 : 880, 0.08, 'triangle', 0.05); }
+    item() { this.tone(587, 1174, 0.16, 'square', 0.05); }
+    spin() { this.tone(520, 140, 0.3, 'sawtooth', 0.07); }
+    win() {
+      [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => this.tone(f, f, 0.18, 'square', 0.055), i * 100));
+    }
+  }
+  const sfx = new KartAudio();
+
+  // ==================== DOM ====================
+  const canvas = document.getElementById('gameCanvas');
+  const ctx = canvas.getContext('2d');
+  const stageWrap = document.getElementById('stageWrap');
+  const btnSound = document.getElementById('btnSound');
+  const btnPause = document.getElementById('btnPause');
+  const btnLeft = document.getElementById('btnLeft');
+  const btnRight = document.getElementById('btnRight');
+  const btnDrift = document.getElementById('btnDrift');
+  const btnUse = document.getElementById('btnUse');
+
+  const hudOverlay = document.getElementById('hudOverlay');
+  const hudPos = document.getElementById('hudPos');
+  const hudLap = document.getElementById('hudLap');
+  const hudTimer = document.getElementById('hudTimer');
+  const hudCharge = document.getElementById('hudCharge');
+  const hudSpeed = document.getElementById('hudSpeed');
+  const itemSlots = document.getElementById('itemSlots');
+  const speedBadge = document.getElementById('speedBadge');
+
+  const centerBanner = document.getElementById('centerBanner');
+  const bannerTitle = document.getElementById('bannerTitle');
+  const bannerSub = document.getElementById('bannerSub');
+
+  const titleOverlay = document.getElementById('titleOverlay');
+  const pauseOverlay = document.getElementById('pauseOverlay');
+  const finishOverlay = document.getElementById('finishOverlay');
+  const finRank = document.getElementById('finRank');
+  const finBoard = document.getElementById('finBoard');
+  const finBadge = document.getElementById('finBadge');
+
+  function refreshPickers() {
+    document.querySelectorAll('.mode-btn').forEach(b => {
+      const on = b.dataset.mode === selMode;
+      b.className = `mode-btn py-1.5 rounded-lg text-xs font-bold border transition cursor-pointer ${
+        on ? 'bg-[#f97316] text-white border-[#fdba74]' : 'bg-black/45 text-white/85 border-white/20 hover:bg-black/65'
+      }`;
+    });
+    document.querySelectorAll('.track-btn').forEach(b => {
+      const on = Number(b.dataset.track) === selTrack;
+      b.className = `track-btn py-1.5 rounded-lg text-xs font-bold border transition cursor-pointer ${
+        on ? 'bg-[#38bdf8] text-[#0f172a] border-[#7dd3fc]' : 'bg-black/45 text-white/85 border-white/20 hover:bg-black/65'
+      }`;
+    });
+    document.querySelectorAll('.kart-btn').forEach(b => {
+      const on = Number(b.dataset.kart) === selKart;
+      b.className = `kart-btn py-1.5 rounded-lg text-xs font-bold border transition cursor-pointer ${
+        on ? 'bg-[#facc15] text-[#0f172a] border-[#fef08a]' : 'bg-black/45 text-white/85 border-white/20 hover:bg-black/65'
+      }`;
+    });
+  }
+  document.querySelectorAll('.mode-btn').forEach(b => b.addEventListener('click', () => { selMode = b.dataset.mode; refreshPickers(); }));
+  document.querySelectorAll('.track-btn').forEach(b => b.addEventListener('click', () => { selTrack = Number(b.dataset.track); buildTrack(selTrack); refreshPickers(); }));
+  document.querySelectorAll('.kart-btn').forEach(b => b.addEventListener('click', () => { selKart = Number(b.dataset.kart); refreshPickers(); }));
+  refreshPickers();
+
+  let W = 360, H = 600, DPR = 1;
+  function resize() {
+    const rect = stageWrap.getBoundingClientRect();
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.max(1, Math.floor(rect.width * DPR));
+    canvas.height = Math.max(1, Math.floor(rect.height * DPR));
+    W = canvas.width; H = canvas.height;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  // ==================== STATE ====================
+  let karts = [];
+  let hazards = []; // bananas
+  let missiles = [];
+  let skids = [];
+  let particles = [];
+
+  const state = {
+    mode: 'title', // title | countdown | playing | paused | finished
+    time: 0,
+    raceTime: 0,
+    cdTimer: 0,
+    lastCd: 4,
+    bannerTimer: 0,
+    shake: 0,
+    camX: 0,
+    camY: 320,
+    camZoom: 0.72
+  };
+
+  function makeKart(id, colorIdx, isPlayer, slotIdx) {
+    const startNode = trackNodes[0];
+    const row = Math.floor(slotIdx / 2);
+    const col = slotIdx % 2 === 0 ? -1 : 1;
+    const fx = Math.cos(startNode.ang), fy = Math.sin(startNode.ang);
+    const nx = -fy, ny = fx;
+    return {
+      id,
+      isPlayer,
+      name: isPlayer ? `你 (${KARTS[colorIdx].name})` : KARTS[colorIdx].name,
+      style: KARTS[colorIdx],
+      x: startNode.x - fx * (22 + row * 36) + nx * (col * 28),
+      y: startNode.y - fy * (22 + row * 36) + ny * (col * 28),
+      ang: startNode.ang,
+      velAng: startNode.ang,
+      speed: 0,
+      drifting: false,
+      driftDir: 0,
+      driftTime: 0,
+      driftLv: 0, // 0, 1 (blue), 2 (orange)
+      charge: 0,
+      items: [], // up to 2 N2O or item cards
+      boostTimer: 0,
+      shieldTimer: 0,
+      spinTimer: 0,
+      lap: 1,
+      nodeIdx: 0,
+      maxProgress: 0,
+      totalProg: 0,
+      finished: false,
+      finishTime: 0,
+      aiLane: (slotIdx - 1.5) * 20,
+      aiSkill: isPlayer ? 1 : (0.87 + id * 0.045)
+    };
+  }
+
+  function showBanner(title, sub = '', dur = 1.0) {
+    bannerTitle.textContent = title;
+    bannerTitle.classList.remove('pop-in');
+    void bannerTitle.offsetWidth;
+    bannerTitle.classList.add('pop-in');
+    if (sub) { bannerSub.textContent = sub; bannerSub.classList.remove('hidden'); }
+    else bannerSub.classList.add('hidden');
+    centerBanner.classList.remove('hidden');
+    state.bannerTimer = dur;
+  }
+
+  function formatTime(sec) {
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    const d = Math.floor((sec * 10) % 10);
+    return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}.${d}`;
+  }
+
+  // ==================== INPUT ====================
+  const input = { left: false, right: false, drift: false };
+  const keys = {};
+
+  function bindHold(el, prop) {
+    const on = (e) => { e.preventDefault(); sfx.unlock(); input[prop] = true; };
+    const off = (e) => { e.preventDefault(); input[prop] = false; };
+    el.addEventListener('pointerdown', on);
+    el.addEventListener('pointerup', off);
+    el.addEventListener('pointerleave', off);
+    el.addEventListener('pointercancel', off);
+  }
+  bindHold(btnLeft, 'left');
+  bindHold(btnRight, 'right');
+  bindHold(btnDrift, 'drift');
+  btnUse.addEventListener('pointerdown', (e) => { e.preventDefault(); sfx.unlock(); usePlayerItem(); });
+
+  window.addEventListener('keydown', (e) => {
+    keys[e.code] = true;
+    if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Space'].includes(e.code)) e.preventDefault();
+    if ((e.code === 'Space' || e.code === 'KeyX') && state.mode === 'playing') usePlayerItem();
+    if (e.code === 'KeyP' || e.code === 'Escape') {
+      if (state.mode === 'playing' || state.mode === 'paused') togglePause();
+    }
+    if (e.code === 'KeyM') toggleSound();
+  });
+  window.addEventListener('keyup', (e) => { keys[e.code] = false; });
+
+  function toggleSound() {
+    sfx.enabled = !sfx.enabled;
+    btnSound.textContent = sfx.enabled ? '音效:开' : '音效:关';
+  }
+  function togglePause() {
+    if (state.mode === 'playing') {
+      state.mode = 'paused';
+      pauseOverlay.classList.remove('hidden');
+      btnPause.textContent = '继续';
+      sfx.engine(0, false, false, false);
+    } else if (state.mode === 'paused') {
+      state.mode = 'playing';
+      pauseOverlay.classList.add('hidden');
+      btnPause.textContent = '暂停';
+    }
+  }
+
+  function startRace() {
+    sfx.unlock();
+    buildTrack(selTrack);
+    hazards = [];
+    missiles = [];
+    skids = [];
+    particles = [];
+    karts = [];
+    const order = [0, 1, 2, 3].filter(c => c !== selKart);
+    // Player starts at slot 0..3
+    karts.push(makeKart(0, selKart, true, 0));
+    order.forEach((cIdx, i) => karts.push(makeKart(i + 1, cIdx, false, i + 1)));
+
+    state.mode = 'countdown';
+    state.raceTime = 0;
+    state.cdTimer = 2.6;
+    state.lastCd = 4;
+    state.shake = 0;
+    const p = karts[0];
+    state.camX = p.x; state.camY = p.y;
+
+    titleOverlay.classList.add('hidden');
+    pauseOverlay.classList.add('hidden');
+    finishOverlay.classList.add('hidden');
+    hudOverlay.classList.remove('hidden');
+    speedBadge.classList.remove('hidden');
+    btnPause.textContent = '暂停';
+    updateHud();
+  }
+
+  function backToMenu() {
+    state.mode = 'title';
+    sfx.engine(0, false, false, false);
+    pauseOverlay.classList.add('hidden');
+    finishOverlay.classList.add('hidden');
+    hudOverlay.classList.add('hidden');
+    speedBadge.classList.add('hidden');
+    centerBanner.classList.add('hidden');
+    titleOverlay.classList.remove('hidden');
+    btnPause.textContent = '暂停';
+  }
+
+  document.getElementById('btnStart').addEventListener('click', startRace);
+  document.getElementById('btnRetry').addEventListener('click', startRace);
+  document.getElementById('btnMenu').addEventListener('click', backToMenu);
+  document.getElementById('btnMenuFromPause').addEventListener('click', backToMenu);
+  document.getElementById('btnResume').addEventListener('click', togglePause);
+  btnPause.addEventListener('click', () => {
+    if (state.mode === 'playing' || state.mode === 'paused') togglePause();
+  });
+  btnSound.addEventListener('click', () => { sfx.unlock(); toggleSound(); });
+
+  // ==================== ITEMS & BOOSTS ====================
+  function useKartItem(k) {
+    if (!k.items.length || k.spinTimer > 0) return;
+    const it = k.items.shift();
+    if (it === 'nitro') {
+      k.boostTimer = Math.max(k.boostTimer, 1.9);
+      if (k.isPlayer) { sfx.boost(); state.shake = 6; }
+    } else if (it === 'shield') {
+      k.shieldTimer = 4.5;
+      if (k.isPlayer) sfx.item();
+    } else if (it === 'banana') {
+      hazards.push({
+        x: k.x - Math.cos(k.ang) * 24,
+        y: k.y - Math.sin(k.ang) * 24,
+        owner: k.id,
+        grace: 0.8
+      });
+      if (k.isPlayer) sfx.spark(1);
+    } else if (it === 'missile') {
+      // Find nearest rival ahead or nearest
+      let target = null, bestD = 99999;
+      for (const o of karts) {
+        if (o.id === k.id) continue;
+        const d = Math.hypot(o.x - k.x, o.y - k.y);
+        if (d < bestD) { bestD = d; target = o; }
+      }
+      missiles.push({
+        x: k.x + Math.cos(k.ang) * 20,
+        y: k.y + Math.sin(k.ang) * 20,
+        ang: k.ang,
+        owner: k.id,
+        target,
+        life: 4.5
+      });
+      if (k.isPlayer) sfx.boost();
+    }
+    if (k.isPlayer) updateHud();
+  }
+
+  function usePlayerItem() {
+    if (karts[0]) useKartItem(karts[0]);
+  }
+
+  function hitKart(k, msg) {
+    if (k.shieldTimer > 0) {
+      k.shieldTimer = 0;
+      spawnBurst(k.x, k.y, 10, '#38bdf8');
+      if (k.isPlayer) { sfx.spark(2); showBanner('护盾抵消!', '', 0.8); }
+      return;
+    }
+    k.spinTimer = 1.05;
+    k.speed *= 0.4;
+    k.drifting = false;
+    spawnBurst(k.x, k.y, 14, '#fde047');
+    if (k.isPlayer) { sfx.spin(); state.shake = 8; showBanner(msg || '打滑!', '', 0.8); }
+  }
+
+  function spawnBurst(x, y, n, color) {
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const sp = 50 + Math.random() * 140;
+      particles.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 0.35, r: 3 + Math.random() * 3, color });
+    }
+  }
+
+  // ==================== UPDATE ====================
+  function angleDiff(a, b) {
+    let d = b - a;
+    while (d > Math.PI) d -= Math.PI * 2;
+    while (d < -Math.PI) d += Math.PI * 2;
+    return d;
+  }
+
+  function updateKart(k, dt, tr) {
+    if (k.boostTimer > 0) k.boostTimer -= dt;
+    if (k.shieldTimer > 0) k.shieldTimer -= dt;
+    if (k.spinTimer > 0) {
+      k.spinTimer -= dt;
+      k.ang += 11 * dt;
+      k.speed *= Math.max(0.2, 1 - 1.8 * dt);
+      k.x += Math.cos(k.velAng) * k.speed * dt;
+      k.y += Math.sin(k.velAng) * k.speed * dt;
+      return;
+    }
+
+    // Determine controls (player or AI)
+    let steer = 0;
+    let wantDrift = false;
+    if (k.isPlayer) {
+      if (input.left || keys.ArrowLeft || keys.KeyA) steer -= 1;
+      if (input.right || keys.ArrowRight || keys.KeyD) steer += 1;
+      wantDrift = input.drift || keys.ShiftLeft || keys.ShiftRight || keys.KeyZ;
+    } else {
+      const N = trackNodes.length;
+      const look = trackNodes[(k.nodeIdx + 4) % N];
+      const nx = -Math.sin(look.ang), ny = Math.cos(look.ang);
+      const tx = look.x + nx * k.aiLane;
+      const ty = look.y + ny * k.aiLane;
+      const diff = angleDiff(k.ang, Math.atan2(ty - k.y, tx - k.x));
+      steer = Math.max(-1, Math.min(1, diff * 2.4));
+      wantDrift = Math.abs(diff) > 0.42 && k.speed > 200;
+      if (k.items.length > 0 && Math.random() < 0.014) useKartItem(k);
+    }
+
+    // Drift state machine (KartRider core!)
+    if (wantDrift && k.speed > 135 && (steer !== 0 || k.drifting)) {
+      if (!k.drifting) {
+        k.drifting = true;
+        k.driftDir = steer >= 0 ? 1 : -1;
+        k.driftTime = 0;
+        k.driftLv = 0;
+      }
+      k.driftTime += dt;
+      const newLv = k.driftTime > 1.05 ? 2 : k.driftTime > 0.42 ? 1 : 0;
+      if (newLv > k.driftLv) {
+        k.driftLv = newLv;
+        if (k.isPlayer) sfx.spark(newLv);
+      }
+      // Charge nitro bar while drifting!
+      k.charge = Math.min(100, k.charge + (k.driftLv === 2 ? 46 : 30) * dt);
+      if (k.charge >= 100 && k.items.length < 2 && selMode === 'speed') {
+        k.charge = 0;
+        k.items.push('nitro');
+        if (k.isPlayer) { sfx.item(); showBanner('获得氮气!', '', 0.7); }
+      }
+      // Turning while drifting gives sharper inward bite
+      k.ang += (k.driftDir * 1.45 + steer * 1.4) * dt;
+    } else {
+      if (k.drifting) {
+        // Release drift -> Mini-boost (小喷!)
+        if (k.driftLv >= 1) {
+          k.boostTimer = Math.max(k.boostTimer, k.driftLv === 2 ? 0.85 : 0.48);
+          if (k.isPlayer) { sfx.boost(); state.shake = Math.max(state.shake, 3); }
+        }
+        k.drifting = false;
+        k.driftDir = 0;
+        k.driftTime = 0;
+        k.driftLv = 0;
+      }
+      k.ang += steer * (k.isPlayer ? 2.55 : 2.35) * dt;
+    }
+
+    // Track proximity / off-road / wall bounce
+    const near = findNearestNode(k.x, k.y);
+    const halfW = tr.width * 0.5;
+    const offRoad = near.dist > halfW;
+    const maxWall = halfW + 46;
+    if (near.dist > maxWall) {
+      const angOut = Math.atan2(k.y - near.node.y, k.x - near.node.x);
+      k.x = near.node.x + Math.cos(angOut) * maxWall;
+      k.y = near.node.y + Math.sin(angOut) * maxWall;
+      k.speed *= 0.82;
+    }
+
+    // Speed & grip
+    let targetSpd = (k.isPlayer ? 292 : 272 * k.aiSkill);
+    if (k.boostTimer > 0) targetSpd *= 1.38;
+    else if (offRoad) targetSpd *= 0.68;
+    else if (k.drifting) targetSpd *= 0.92;
+
+    const accel = k.boostTimer > 0 ? 440 : 210;
+    if (k.speed < targetSpd) k.speed = Math.min(targetSpd, k.speed + accel * dt);
+    else k.speed = Math.max(targetSpd, k.speed - 220 * dt);
+
+    const grip = k.drifting ? 3.2 : 9.5;
+    k.velAng += angleDiff(k.velAng, k.ang) * Math.min(1, grip * dt);
+    k.x += Math.cos(k.velAng) * k.speed * dt;
+    k.y += Math.sin(k.velAng) * k.speed * dt;
+
+    // Skid marks & sparks while drifting
+    if (k.drifting && k.speed > 130) {
+      const bx = k.x - Math.cos(k.ang) * 14;
+      const by = k.y - Math.sin(k.ang) * 14;
+      const nx = -Math.sin(k.ang), ny = Math.cos(k.ang);
+      for (const s of [-9, 9]) {
+        skids.push({ x: bx + nx * s, y: by + ny * s, life: 1.6 });
+      }
+      if (k.driftLv >= 1 && Math.random() < 0.75) {
+        const col = k.driftLv === 2 ? '#fb923c' : '#38bdf8';
+        particles.push({
+          x: bx + nx * (Math.random() < 0.5 ? -9 : 9),
+          y: by + ny * (Math.random() < 0.5 ? -9 : 9),
+          vx: -Math.cos(k.ang) * 80 + (Math.random() - 0.5) * 60,
+          vy: -Math.sin(k.ang) * 80 + (Math.random() - 0.5) * 60,
+          life: 0.22, r: 2.5 + Math.random() * 2, color: col
+        });
+      }
+    }
+
+    // Boost pads
+    for (const bp of boostPads) {
+      if (Math.hypot(k.x - bp.x, k.y - bp.y) < 34) {
+        if (k.boostTimer < 0.5) {
+          k.boostTimer = 0.85;
+          if (k.isPlayer) { sfx.boost(); state.shake = Math.max(state.shake, 3); }
+        }
+      }
+    }
+
+    // Item boxes (Item Mode)
+    if (selMode === 'item') {
+      for (const ib of itemBoxes) {
+        if (ib.respawn <= 0 && Math.hypot(k.x - ib.x, k.y - ib.y) < 22) {
+          ib.respawn = 5.0;
+          if (k.items.length < 2) {
+            const pool = ['nitro', 'missile', 'banana', 'shield'];
+            const pick = pool[Math.floor(Math.random() * pool.length)];
+            k.items.push(pick);
+            if (k.isPlayer) { sfx.item(); updateHud(); }
+          }
+        }
+      }
+    }
+
+    // Lap / progress tracking
+    const N = trackNodes.length;
+    const prev = k.nodeIdx;
+    const curr = near.index;
+    const diff = (curr - prev + N) % N;
+    if (diff > 0 && diff < N * 0.45) {
+      k.nodeIdx = curr;
+      // Crossed finish line forward!
+      if (prev > N * 0.78 && curr < N * 0.22) {
+        k.lap++;
+        if (k.isPlayer && k.lap <= LAPS) {
+          sfx.beep(true);
+          showBanner(k.lap === LAPS ? 'FINAL LAP!' : `第 ${k.lap} 圈`, '', 1.1);
+        }
+        if (k.lap > LAPS && !k.finished) {
+          k.finished = true;
+          k.finishTime = state.raceTime;
+          if (k.isPlayer) finishRace();
+        }
+      }
+    }
+    k.totalProg = (k.lap - 1) * N + k.nodeIdx;
+  }
+
+  function finishRace() {
+    state.mode = 'finished';
+    sfx.engine(0, false, false, false);
+    sfx.win();
+    const sorted = [...karts].sort((a, b) => (b.finished ? 100000 - b.finishTime : b.totalProg) - (a.finished ? 100000 - a.finishTime : a.totalProg));
+    const pRank = sorted.findIndex(k => k.isPlayer) + 1;
+    finRank.textContent = pRank === 1 ? '🏆 冠军！第 1 名' : `第 ${pRank} 名`;
+    finBadge.textContent = pRank === 1 ? '★ CHAMPION ★' : 'FINISH!';
+    finBoard.innerHTML = sorted.map((k, i) => `
+      <div class="flex items-center justify-between ${k.isPlayer ? 'text-[#fde047] font-bold' : 'text-white/85'}">
+        <span>${i + 1}. ${k.name}</span>
+        <span>${k.finished ? formatTime(k.finishTime) : `第 ${Math.min(LAPS, k.lap)} 圈`}</span>
+      </div>
+    `).join('');
+    finishOverlay.classList.remove('hidden');
+  }
+
+  function updateHud() {
+    const p = karts[0];
+    if (!p) return;
+    const sorted = [...karts].sort((a, b) => b.totalProg - a.totalProg);
+    const rank = sorted.findIndex(k => k.isPlayer) + 1;
+    hudPos.textContent = String(rank);
+    hudLap.textContent = `圈 ${Math.min(LAPS, p.lap)}/${LAPS}`;
+    hudTimer.textContent = formatTime(state.raceTime);
+    hudSpeed.textContent = String(Math.round(p.speed * 0.68));
+    hudCharge.style.width = `${Math.round(p.charge)}%`;
+
+    // Item slots
+    itemSlots.innerHTML = [0, 1].map(i => {
+      const it = p.items[i];
+      if (!it) return `<span class="w-8 h-8 rounded-lg border border-white/25 bg-black/45 inline-flex items-center justify-center text-xs text-white/30">·</span>`;
+      const m = ITEM_META[it];
+      return `<span class="w-8 h-8 rounded-lg border border-white/70 inline-flex items-center justify-center text-sm shadow" style="background:${m.color}">${m.icon}</span>`;
+    }).join('');
+
+    if (p.items.length > 0) {
+      const m = ITEM_META[p.items[0]];
+      btnUse.textContent = `${m.icon} ${m.label}`;
+      btnUse.disabled = false;
+    } else {
+      btnUse.textContent = selMode === 'speed' ? '氮气' : '道具';
+      btnUse.disabled = true;
+    }
+  }
+
+  function update(dt) {
+    state.time += dt;
+    if (state.bannerTimer > 0) {
+      state.bannerTimer -= dt;
+      if (state.bannerTimer <= 0) centerBanner.classList.add('hidden');
+    }
+
+    if (state.mode === 'title') {
+      // Gentle camera orbit around start line
+      state.camX = Math.sin(state.time * 0.35) * 180;
+      state.camY = Math.cos(state.time * 0.25) * 110;
+      state.camZoom = 0.42;
+      return;
+    }
+    if (state.mode === 'paused' || state.mode === 'finished') return;
+
+    if (state.mode === 'countdown') {
+      state.cdTimer -= dt;
+      const num = Math.ceil(state.cdTimer);
+      if (num !== state.lastCd && num >= 1 && num <= 3) {
+        state.lastCd = num;
+        sfx.beep(false);
+        showBanner(String(num), '', 0.85);
+      }
+      if (state.cdTimer <= 0) {
+        state.mode = 'playing';
+        sfx.beep(true);
+        showBanner('GO!', '', 0.7);
+      }
+      return;
+    }
+
+    state.raceTime += dt;
+    const tr = TRACKS[selTrack];
+
+    for (const ib of itemBoxes) {
+      if (ib.respawn > 0) ib.respawn -= dt;
+    }
+    for (const k of karts) updateKart(k, dt, tr);
+
+    // Gentle kart-to-kart bump
+    for (let i = 0; i < karts.length; i++) {
+      for (let j = i + 1; j < karts.length; j++) {
+        const a = karts[i], b = karts[j];
+        const dx = b.x - a.x, dy = b.y - a.y;
+        const d = Math.hypot(dx, dy);
+        if (d > 0 && d < 26) {
+          const push = (26 - d) * 0.5;
+          const nx = dx / d, ny = dy / d;
+          a.x -= nx * push; a.y -= ny * push;
+          b.x += nx * push; b.y += ny * push;
+        }
+      }
+    }
+
+    // Hazards (bananas)
+    for (let i = hazards.length - 1; i >= 0; i--) {
+      const h = hazards[i];
+      if (h.grace > 0) h.grace -= dt;
+      for (const k of karts) {
+        if (h.grace > 0 && k.id === h.owner) continue;
+        if (Math.hypot(k.x - h.x, k.y - h.y) < 19) {
+          hazards.splice(i, 1);
+          hitKart(k, '踩香蕉啦!');
+          break;
+        }
+      }
+    }
+
+    // Missiles
+    for (let i = missiles.length - 1; i >= 0; i--) {
+      const m = missiles[i];
+      m.life -= dt;
+      if (m.target) {
+        const ta = Math.atan2(m.target.y - m.y, m.target.x - m.x);
+        m.ang += angleDiff(m.ang, ta) * Math.min(1, 5.5 * dt);
+      }
+      m.x += Math.cos(m.ang) * 440 * dt;
+      m.y += Math.sin(m.ang) * 440 * dt;
+      particles.push({ x: m.x, y: m.y, vx: 0, vy: 0, life: 0.16, r: 3, color: '#fb923c' });
+      let hit = false;
+      for (const k of karts) {
+        if (k.id === m.owner) continue;
+        if (Math.hypot(k.x - m.x, k.y - m.y) < 22) {
+          hitKart(k, '被导弹击中!');
+          hit = true; break;
+        }
+      }
+      if (hit || m.life <= 0) missiles.splice(i, 1);
+    }
+
+    // Particles & skid fade
+    for (let i = skids.length - 1; i >= 0; i--) {
+      skids[i].life -= dt;
+      if (skids[i].life <= 0) skids.splice(i, 1);
+    }
+    if (skids.length > 360) skids.splice(0, skids.length - 360);
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const pt = particles[i];
+      pt.x += pt.vx * dt; pt.y += pt.vy * dt; pt.life -= dt;
+      if (pt.life <= 0) particles.splice(i, 1);
+    }
+
+    // Smooth camera follow player
+    const p = karts[0];
+    const tx = p.x + Math.cos(p.velAng) * (p.speed * 0.18);
+    const ty = p.y + Math.sin(p.velAng) * (p.speed * 0.18);
+    state.camX += (tx - state.camX) * Math.min(1, 6.5 * dt);
+    state.camY += (ty - state.camY) * Math.min(1, 6.5 * dt);
+    const targetZoom = p.boostTimer > 0 ? 0.68 : 0.78;
+    state.camZoom += (targetZoom - state.camZoom) * Math.min(1, 4 * dt);
+    if (state.shake > 0) state.shake = Math.max(0, state.shake - dt * 24);
+
+    sfx.engine(Math.min(1, p.speed / 300), true, p.boostTimer > 0, p.drifting);
+    updateHud();
+  }
+
+  // ==================== RENDER ====================
+  function strokeTrackPath() {
+    ctx.beginPath();
+    ctx.moveTo(trackNodes[0].x, trackNodes[0].y);
+    for (let i = 1; i < trackNodes.length; i++) ctx.lineTo(trackNodes[i].x, trackNodes[i].y);
+    ctx.closePath();
+  }
+
+  function drawKart(k) {
+    ctx.save();
+    ctx.translate(k.x, k.y);
+    ctx.rotate(k.ang);
+
+    // Shadow
+    ctx.fillStyle = 'rgba(0,0,0,0.35)';
+    ctx.beginPath(); ctx.ellipse(-1, 2, 18, 12, 0, 0, Math.PI * 2); ctx.fill();
+
+    // Boost flame
+    if (k.boostTimer > 0) {
+      const fl = 14 + Math.random() * 12;
+      ctx.fillStyle = '#38bdf8';
+      ctx.beginPath(); ctx.moveTo(-16, -6); ctx.lineTo(-16, 6); ctx.lineTo(-16 - fl, 0); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#fef08a';
+      ctx.beginPath(); ctx.moveTo(-16, -3); ctx.lineTo(-16, 3); ctx.lineTo(-16 - fl * 0.6, 0); ctx.closePath(); ctx.fill();
+    }
+
+    // 4 chunky kart tires
+    ctx.fillStyle = '#09090b';
+    ctx.fillRect(-13, -12, 9, 5);
+    ctx.fillRect(-13, 7, 9, 5);
+    ctx.fillRect(4, -11, 8, 4.5);
+    ctx.fillRect(4, 6.5, 8, 4.5);
+
+    // Kart chassis
+    ctx.fillStyle = k.style.body;
+    ctx.beginPath();
+    ctx.moveTo(-15, -9); ctx.lineTo(14, -7); ctx.lineTo(18, 0); ctx.lineTo(14, 7); ctx.lineTo(-15, 9);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = k.style.hi;
+    ctx.fillRect(-6, -4, 15, 8);
+
+    // Rear spoiler
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(-17, -10, 4, 20);
+
+    // Cute driver helmet
+    ctx.fillStyle = k.style.helmet;
+    ctx.beginPath(); ctx.arc(-2, 0, 7, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = k.style.visor;
+    ctx.beginPath(); ctx.arc(1.5, 0, 4.2, -0.9, 0.9); ctx.fill();
+
+    // Shield bubble
+    if (k.shieldTimer > 0) {
+      ctx.strokeStyle = `rgba(56,189,248,${0.65 + Math.sin(state.time * 12) * 0.25})`;
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(0, 0, 23, 0, Math.PI * 2); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawMinimap() {
+    if (state.mode === 'title') return;
+    const mw = 86 * DPR, mh = 54 * DPR;
+    const mx = 10 * DPR, my = H - mh - 10 * DPR;
+    ctx.save();
+    ctx.fillStyle = 'rgba(15,23,42,0.68)';
+    ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.roundRect(mx, my, mw, mh, 8 * DPR); ctx.fill(); ctx.stroke();
+
+    const s = 0.052 * DPR;
+    ctx.translate(mx + mw / 2, my + mh / 2);
+    ctx.scale(s, s);
+    ctx.strokeStyle = 'rgba(255,255,255,0.55)';
+    ctx.lineWidth = 70;
+    strokeTrackPath();
+    ctx.stroke();
+
+    for (const k of karts) {
+      ctx.fillStyle = k.isPlayer ? '#fde047' : k.style.body;
+      ctx.beginPath(); ctx.arc(k.x, k.y, k.isPlayer ? 62 : 45, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function render() {
+    const tr = TRACKS[selTrack];
+    ctx.fillStyle = tr.bg;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.save();
+    if (state.shake > 0) {
+      ctx.translate((Math.random() - 0.5) * state.shake * DPR, (Math.random() - 0.5) * state.shake * DPR);
+    }
+    ctx.translate(W / 2, H / 2);
+    const baseScale = state.camZoom * DPR * (Math.min(W, H) / (360 * DPR));
+    ctx.scale(baseScale, baseScale);
+    ctx.translate(-state.camX, -state.camY);
+
+    // Checker grass field subtle grid
+    ctx.fillStyle = tr.bgAlt;
+    for (let x = -1100; x < 1100; x += 120) {
+      for (let y = -700; y < 700; y += 120) {
+        if (((x + y) / 120) % 2 === 0) ctx.fillRect(x, y, 120, 120);
+      }
+    }
+
+    // Track layers
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+
+    // Outer shoulder curb
+    ctx.strokeStyle = tr.curbA;
+    ctx.lineWidth = tr.width + 26;
+    strokeTrackPath(); ctx.stroke();
+
+    ctx.setLineDash([28, 28]);
+    ctx.strokeStyle = tr.curbB;
+    ctx.lineWidth = tr.width + 22;
+    strokeTrackPath(); ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Asphalt
+    ctx.strokeStyle = tr.road;
+    ctx.lineWidth = tr.width;
+    strokeTrackPath(); ctx.stroke();
+
+    // Dashed centerline
+    ctx.setLineDash([22, 26]);
+    ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+    ctx.lineWidth = 4;
+    strokeTrackPath(); ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Start / Finish checkered line
+    const stNode = trackNodes[0];
+    ctx.save();
+    ctx.translate(stNode.x, stNode.y);
+    ctx.rotate(stNode.ang + Math.PI / 2);
+    for (let i = -5; i < 5; i++) {
+      for (let r = 0; r < 2; r++) {
+        ctx.fillStyle = (i + r) % 2 === 0 ? '#ffffff' : '#0f172a';
+        ctx.fillRect(i * (tr.width / 10), -10 + r * 10, tr.width / 10, 10);
+      }
+    }
+    ctx.restore();
+
+    // Skid marks
+    ctx.fillStyle = 'rgba(15,23,42,0.45)';
+    for (const sk of skids) {
+      ctx.globalAlpha = Math.min(1, sk.life);
+      ctx.fillRect(sk.x - 2, sk.y - 2, 4, 4);
+    }
+    ctx.globalAlpha = 1;
+
+    // Boost pads
+    for (const bp of boostPads) {
+      ctx.save();
+      ctx.translate(bp.x, bp.y);
+      ctx.rotate(bp.ang);
+      for (let c = -1; c <= 1; c++) {
+        ctx.fillStyle = c % 2 === 0 ? '#facc15' : '#38bdf8';
+        ctx.beginPath();
+        ctx.moveTo(c * 14 - 6, -24); ctx.lineTo(c * 14 + 8, 0); ctx.lineTo(c * 14 - 6, 24);
+        ctx.lineTo(c * 14 - 14, 24); ctx.lineTo(c * 14, 0); ctx.lineTo(c * 14 - 14, -24);
+        ctx.closePath(); ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // Item boxes
+    if (selMode === 'item') {
+      for (const ib of itemBoxes) {
+        if (ib.respawn > 0) continue;
+        const bob = Math.sin(state.time * 6 + ib.x) * 3;
+        ctx.save();
+        ctx.translate(ib.x, ib.y + bob);
+        ctx.rotate(state.time * 2.2);
+        ctx.fillStyle = `hsl(${(state.time * 160 + ib.x) % 360}, 90%, 60%)`;
+        ctx.fillRect(-10, -10, 20, 20);
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(-10, -10, 20, 20);
+        ctx.restore();
+      }
+    }
+
+    // Bananas
+    for (const h of hazards) {
+      ctx.fillStyle = '#fde047';
+      ctx.beginPath(); ctx.arc(h.x, h.y, 9, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#854d0e';
+      ctx.fillRect(h.x - 2, h.y - 10, 4, 4);
+    }
+
+    // Scenery trees
+    for (const sc of scenery) {
+      ctx.fillStyle = 'rgba(0,0,0,0.2)';
+      ctx.beginPath(); ctx.arc(sc.x + 6, sc.y + 7, sc.r, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = tr.tree;
+      ctx.beginPath(); ctx.arc(sc.x, sc.y, sc.r, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = tr.treeHi;
+      ctx.beginPath(); ctx.arc(sc.x - sc.r * 0.25, sc.y - sc.r * 0.25, sc.r * 0.52, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Karts
+    for (const k of karts) drawKart(k);
+
+    // Missiles
+    for (const m of missiles) {
+      ctx.save();
+      ctx.translate(m.x, m.y);
+      ctx.rotate(m.ang);
+      ctx.fillStyle = '#ef4444';
+      ctx.fillRect(-8, -4, 16, 8);
+      ctx.fillStyle = '#fef08a';
+      ctx.fillRect(6, -3, 4, 6);
+      ctx.restore();
+    }
+
+    // Particles
+    for (const pt of particles) {
+      ctx.globalAlpha = Math.max(0, pt.life / 0.35);
+      ctx.fillStyle = pt.color;
+      ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+
+    ctx.restore();
+    drawMinimap();
+  }
+
+  // ==================== LOOP ====================
+  buildTrack(selTrack);
+  let last = performance.now();
+  function loop(ts) {
+    const dt = Math.min(0.05, Math.max(0.001, (ts - last) / 1000));
+    last = ts;
+    update(dt);
+    render();
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

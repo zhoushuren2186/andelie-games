@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>andelie-games · 安德烈的小游戏大厅</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #131c31;
+      --card-hover: #192540;
+      --border: rgba(148, 163, 184, 0.22);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      background: radial-gradient(circle at top, #172554 0%, var(--bg) 55%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 36px 18px 48px;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .badge {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 28px;
+      letter-spacing: 0.06em;
+    }
+    header p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .card:hover, .card:active {
+      background: var(--card-hover);
+      border-color: rgba(56, 189, 248, 0.55);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px -10px rgba(0, 0, 0, 0.6);
+    }
+    .icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      margin-bottom: 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .title {
+      font-size: 17px;
+      font-weight: 700;
+    }
+    .tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      white-space: nowrap;
+    }
+    .tag.gold {
+      background: rgba(250, 204, 21, 0.16);
+      color: #fde047;
+    }
+    .tag.orange {
+      background: rgba(249, 115, 22, 0.18);
+      color: #fdba74;
+    }
+    .tag.green {
+      background: rgba(74, 222, 128, 0.16);
+      color: #86efac;
+    }
+    .desc {
+      margin: 0 0 16px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--muted);
+      flex: 1;
+    }
+    .play {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      background: rgba(56, 189, 248, 0.14);
+      color: #bae6fd;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    footer {
+      text-align: center;
+      margin-top: 36px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    footer a {
+      color: #7dd3fc;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="badge">ANDELIE-GAMES</div>
+      <h1>🎮 安德烈的小游戏大厅</h1>
+      <p>单文件 HTML 小游戏合集 · 手机触控 / 电脑键盘打开即玩</p>
+    </header>
+
+    <main class="grid">
+      <a class="card" href="plane-shooter/">
+        <div class="icon">✈️</div>
+        <div class="title-row">
+          <span class="title">雷霆空战</span>
+          <span class="tag">射击</span>
+        </div>
+        <p class="desc">复刻索尼爱立信经典功能机竖版飞机大战：像素画风、三套海岛/黄昏/夜航关卡、双阶段旗舰 BOSS、火力/僚机/护盾/核弹道具。</p>
+        <span class="play">开始游戏 →</span>
+      </a>
+
+      <a class="card" href="kart-drift/">
+        <div class="icon">🏁</div>
+        <div class="title-row">
+          <span class="title">卡丁漂移</span>
+          <span class="tag orange">竞速/道具</span>
+        </div>
+        <p class="desc">跑跑卡丁车风格俯视角赛车：竞速与道具双模式（导弹/香蕉皮/护盾/氮气）、蓝橙双段漂移小喷、滨海与雪谷双赛道、3 名 AI 对手。</p>
+        <span class="play">开始游戏 →</span>
+      </a>
+
+      <a class="card" href="turbo-racer/">
+        <div class="icon">🏎️</div>
+        <div class="title-row">
+          <span class="title">极速超跑</span>
+          <span class="tag gold">伪 3D</span>
+        </div>
+        <p class="desc">OutRun 复古街机公路竞速：落日海岸 / 霓虹都市 / 阿尔卑斯三张赛道、3 台可选跑车、擦身超车氮气连击与检查点计时。</p>
+        <span class="play">开始游戏 →</span>
+      </a>
+
+      <a class="card" href="cowboy-gold/">
+        <div class="icon">🤠</div>
+        <div class="title-row">
+          <span class="title">牛仔接金币</span>
+          <span class="tag green">休闲</span>
+        </div>
+        <p class="desc">左右滑动接金币、躲避仙人掌，轻松上手的手机触控单文件小游戏。</p>
+        <span class="play">开始游戏 →</span>
+      </a>
+    </main>
+
+    <footer>
+      <p>
+        独立库：<a href="https://github.com/zhoushuren2186/thunder-fighter" target="_blank" rel="noopener">雷霆战机 thunder-fighter</a>
+        ·
+        源码：<a href="https://github.com/zhoushuren2186/andelie-games" target="_blank" rel="noopener">GitHub</a>
+      </p>
+    </footer>
+  </div>
+</body>
+</html>

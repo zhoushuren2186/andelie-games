@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>极速超跑 · TURBO RACER</title>
+  <style id="standalone-css">
+:root {
+  --background: #0b1120;
+  --card: #131c31;
+  --border: rgba(148, 163, 184, 0.24);
+  --foreground: #f1f5f9;
+  --muted-foreground: #94a3b8;
+  --primary: #38bdf8;
+  --primary-foreground: #0f172a;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+  padding: 0;
+}
+button, input { font-family: inherit; font-size: inherit; color: inherit; background: transparent; border: 0; padding: 0; margin: 0; }
+h1, h2, h3, p { margin: 0; }
+a.hub-link {
+  text-decoration: none;
+  color: var(--muted-foreground);
+  border: 1px solid var(--border);
+  background: var(--background);
+  padding: 0.22rem 0.45rem;
+  border-radius: 0.375rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  flex-shrink: 0;
+}
+a.hub-link:hover { opacity: 0.85; color: var(--foreground); }
+
+.absolute{position:absolute}
+.active\:bg-\[var\(--primary\)\]:active{background-color:var(--primary)}
+.active\:scale-95:active{transform:scale(0.95)}
+.active\:shadow-none:active{box-shadow:none}
+.active\:text-\[var\(--primary-foreground\)\]:active{color:var(--primary-foreground)}
+.active\:translate-y-\[1px\]:active{transform:translateY(1px)}
+.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+.backdrop-blur-\[2px\]{backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+.bg-\[\#0284c7\]{background-color:#0284c7}
+.bg-\[\#0f172a\]\/90{background-color:rgba(15,23,42,0.9)}
+.bg-\[\#1e1b4b\]{background-color:#1e1b4b}
+.bg-\[\#38bdf8\]{background-color:#38bdf8}
+.bg-\[\#ef4444\]{background-color:#ef4444}
+.bg-\[\#f59e0b\]\/25{background-color:rgba(245,158,11,0.25)}
+.bg-\[\#f59e0b\]\/90{background-color:rgba(245,158,11,0.9)}
+.bg-\[\#f97316\]{background-color:#f97316}
+.bg-\[\#facc15\]{background-color:#facc15}
+.bg-\[var\(--background\)\]{background-color:var(--background)}
+.bg-\[var\(--card\)\]{background-color:var(--card)}
+.bg-\[var\(--primary\)\]{background-color:var(--primary)}
+.bg-black\/45{background-color:rgba(0,0,0,0.45)}
+.bg-black\/50{background-color:rgba(0,0,0,0.5)}
+.bg-black\/55{background-color:rgba(0,0,0,0.55)}
+.bg-black\/65{background-color:rgba(0,0,0,0.65)}
+.bg-black\/75{background-color:rgba(0,0,0,0.75)}
+.bg-gradient-to-b{background-image:linear-gradient(to bottom,var(--tw-grad-from),var(--tw-grad-via,transparent),var(--tw-grad-to))}
+.bg-gradient-to-r{background-image:linear-gradient(to right,var(--tw-grad-from),var(--tw-grad-via,transparent),var(--tw-grad-to))}
+.bg-white\/15{background-color:rgba(255,255,255,0.15)}
+.border{border-width:1px;border-style:solid}
+.border-\[\#7dd3fc\]{border-color:#7dd3fc}
+.border-\[\#facc15\]\/50{border-color:rgba(250,204,21,0.5)}
+.border-\[\#fdba74\]{border-color:#fdba74}
+.border-\[\#fde047\]\/60{border-color:rgba(253,224,71,0.6)}
+.border-\[\#fef08a\]{border-color:#fef08a}
+.border-\[var\(--border\)\]{border-color:var(--border)}
+.border-b{border-bottom-width:1px;border-bottom-style:solid}
+.border-t{border-top-width:1px;border-top-style:solid}
+.border-white\/15{border-color:rgba(255,255,255,0.15)}
+.border-white\/20{border-color:rgba(255,255,255,0.2)}
+.border-white\/25{border-color:rgba(255,255,255,0.25)}
+.box-border{box-sizing:border-box}
+.cursor-pointer{cursor:pointer}
+.disabled\:opacity-40:disabled{opacity:0.4}
+.drop-shadow{filter:drop-shadow(0 1px 2px rgba(0,0,0,0.35))}
+.drop-shadow-\[0_1px_2px_rgba\(0\,0\,0\,0\.9\)\]{filter:drop-shadow(0 1px 2px rgba(0,0,0,0.9))}
+.drop-shadow-\[0_1px_2px_rgba\(0\,0\,0\,0\.95\)\]{filter:drop-shadow(0 1px 2px rgba(0,0,0,0.95))}
+.drop-shadow-\[0_2px_4px_rgba\(0\,0\,0\,0\.95\)\]{filter:drop-shadow(0 2px 4px rgba(0,0,0,0.95))}
+.drop-shadow-\[0_3px_0_\#991b1b\]{filter:drop-shadow(0 3px 0 #991b1b)}
+.duration-75{transition-duration:75ms}
+.flex{display:flex}
+.flex-1{flex:1 1 0%}
+.flex-col{flex-direction:column}
+.font-black{font-weight:900}
+.font-bold{font-weight:700}
+.font-medium{font-weight:500}
+.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}
+.font-semibold{font-weight:600}
+.from-\[\#0284c7\]{--tw-grad-from:#0284c7;--tw-grad-via:#0284c7}
+.from-black\/35{--tw-grad-from:rgba(0,0,0,0.35);--tw-grad-via:rgba(0,0,0,0.35)}
+.gap-0\.5{gap:0.125rem}
+.gap-1{gap:0.25rem}
+.gap-1\.5{gap:0.375rem}
+.gap-2{gap:0.5rem}
+.gap-2\.5{gap:0.625rem}
+.grid{display:grid}
+.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.h-11{height:2.75rem}
+.h-2{height:0.5rem}
+.h-\[100dvh\]{height:100dvh}
+.h-full{height:100%}
+.hidden{display:none}
+.hover\:bg-\[\#7dd3fc\]:hover{background-color:#7dd3fc}
+.hover\:bg-\[\#f87171\]:hover{background-color:#f87171}
+.hover\:bg-black\/65:hover{background-color:rgba(0,0,0,0.65)}
+.hover\:bg-white\/25:hover{background-color:rgba(255,255,255,0.25)}
+.hover\:opacity-80:hover{opacity:0.8}
+.inline-flex{display:inline-flex}
+.inset-0{inset:0}
+.inset-x-0{left:0;right:0}
+.items-baseline{align-items:baseline}
+.items-center{align-items:center}
+.items-end{align-items:flex-end}
+.items-start{align-items:flex-start}
+.justify-between{justify-content:space-between}
+.justify-center{justify-content:center}
+.leading-none{line-height:1}
+.leading-relaxed{line-height:1.625}
+.leading-tight{line-height:1.25}
+.left-0{left:0}
+.max-h-\[840px\]{max-height:840px}
+.max-w-\[260px\]{max-width:260px}
+.max-w-\[290px\]{max-width:290px}
+.max-w-\[300px\]{max-width:300px}
+.max-w-\[460px\]{max-width:460px}
+.mb-1{margin-bottom:0.25rem}
+.mb-1\.5{margin-bottom:0.375rem}
+.mb-2{margin-bottom:0.5rem}
+.mb-2\.5{margin-bottom:0.625rem}
+.mb-4{margin-bottom:1rem}
+.mb-5{margin-bottom:1.25rem}
+.min-h-0{min-height:0}
+.min-w-0{min-width:0}
+.mr-1{margin-right:0.25rem}
+.mt-0\.5{margin-top:0.125rem}
+.mt-1{margin-top:0.25rem}
+.mt-4{margin-top:1rem}
+.overflow-hidden{overflow:hidden}
+.p-1\.5{padding:0.375rem}
+.p-3\.5{padding:0.875rem}
+.pointer-events-none{pointer-events:none}
+.pt-2{padding-top:0.5rem}
+.px-0\.5{padding-left:0.125rem;padding-right:0.125rem}
+.px-1{padding-left:0.25rem;padding-right:0.25rem}
+.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}
+.px-2{padding-left:0.5rem;padding-right:0.5rem}
+.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}
+.px-3{padding-left:0.75rem;padding-right:0.75rem}
+.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}
+.px-4{padding-left:1rem;padding-right:1rem}
+.px-6{padding-left:1.5rem;padding-right:1.5rem}
+.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}
+.py-1{padding-top:0.25rem;padding-bottom:0.25rem}
+.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}
+.py-2{padding-top:0.5rem;padding-bottom:0.5rem}
+.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}
+.py-3{padding-top:0.75rem;padding-bottom:0.75rem}
+.relative{position:relative}
+.right-0{right:0}
+.rounded{border-radius:0.25rem}
+.rounded-2xl{border-radius:1rem}
+.rounded-full{border-radius:9999px}
+.rounded-lg{border-radius:0.5rem}
+.rounded-md{border-radius:0.375rem}
+.rounded-xl{border-radius:0.75rem}
+.shadow-\[0_3px_0_\#075985\]{box-shadow:0 3px 0 #075985}
+.shadow-\[0_3px_0_\#991b1b\]{box-shadow:0 3px 0 #991b1b}
+.shadow-\[0_4px_0_\#991b1b\]{box-shadow:0 4px 0 #991b1b}
+.shadow-lg{box-shadow:0 10px 25px -5px rgba(0,0,0,0.45),0 8px 10px -6px rgba(0,0,0,0.35)}
+.shrink-0{flex-shrink:0}
+.space-y-2 > :not(:first-child){margin-top:0.5rem}
+.tabular-nums{font-variant-numeric:tabular-nums}
+.text-2xl{font-size:1.5rem;line-height:2rem}
+.text-3xl{font-size:1.875rem;line-height:2.25rem}
+.text-\[\#0f172a\]{color:#0f172a}
+.text-\[\#38bdf8\]{color:#38bdf8}
+.text-\[\#7dd3fc\]{color:#7dd3fc}
+.text-\[\#86efac\]{color:#86efac}
+.text-\[\#94a3b8\]{color:#94a3b8}
+.text-\[\#f87171\]{color:#f87171}
+.text-\[\#fde047\]{color:#fde047}
+.text-\[\#fef08a\]{color:#fef08a}
+.text-\[var\(--foreground\)\]{color:var(--foreground)}
+.text-\[var\(--muted-foreground\)\]{color:var(--muted-foreground)}
+.text-\[var\(--primary-foreground\)\]{color:var(--primary-foreground)}
+.text-base{font-size:1rem;line-height:1.5rem}
+.text-center{text-align:center}
+.text-lg{font-size:1.125rem;line-height:1.75rem}
+.text-right{text-align:right}
+.text-sm{font-size:0.875rem;line-height:1.25rem}
+.text-white{color:#ffffff}
+.text-white\/75{color:rgba(255,255,255,0.75)}
+.text-white\/80{color:rgba(255,255,255,0.8)}
+.text-white\/85{color:rgba(255,255,255,0.85)}
+.text-white\/90{color:rgba(255,255,255,0.9)}
+.text-xl{font-size:1.25rem;line-height:1.75rem}
+.text-xs{font-size:0.75rem;line-height:1rem}
+.to-\[\#a5f3fc\]{--tw-grad-to:#a5f3fc}
+.to-black\/80{--tw-grad-to:rgba(0,0,0,0.8)}
+.top-0{top:0}
+.top-\[24\%\]{top:24%}
+.tracking-\[0\.14em\]{letter-spacing:0.14em}
+.tracking-\[0\.25em\]{letter-spacing:0.25em}
+.tracking-\[0\.2em\]{letter-spacing:0.2em}
+.tracking-\[0\.32em\]{letter-spacing:0.32em}
+.tracking-wider{letter-spacing:0.05em}
+.tracking-widest{letter-spacing:0.1em}
+.transition{transition-property:color,background-color,border-color,opacity,box-shadow,transform;transition-duration:150ms}
+.transition-all{transition-property:all;transition-duration:150ms}
+.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.via-\[\#38bdf8\]{--tw-grad-via:#38bdf8}
+.via-black\/45{--tw-grad-via:rgba(0,0,0,0.45)}
+.w-14{width:3.5rem}
+.w-44{width:11rem}
+.w-48{width:12rem}
+.w-full{width:100%}
+@media (min-width: 640px){
+.sm\:p-3{padding:0.75rem}
+.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}
+}
+</style>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+      overscroll-behavior: none;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    canvas {
+      touch-action: none;
+      display: block;
+    }
+    @keyframes flashText {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+    .blink { animation: flashText 0.6s ease-in-out infinite; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased flex flex-col items-center justify-center h-[100dvh] w-full p-1.5 sm:p-3 box-border">
+
+  <!-- Game Frame -->
+  <div class="w-full max-w-[460px] h-full max-h-[840px] flex flex-col rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-lg overflow-hidden min-h-0">
+
+    <!-- Header -->
+    <header class="flex items-center justify-between px-3 py-1.5 border-b border-[var(--border)] text-xs shrink-0 gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <a href="../index.html" class="hub-link" title="返回游戏大厅">← 大厅</a>
+        <span class="font-mono font-bold tracking-wider px-1.5 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] shrink-0">GT</span>
+        <span class="font-semibold truncate text-[var(--foreground)]">极速超跑</span>
+      </div>
+      <div class="flex items-center gap-2 font-mono tabular-nums shrink-0">
+        <div class="text-right leading-none">
+          <span class="text-[var(--muted-foreground)] mr-1">最高</span>
+          <span id="topBest" class="font-bold text-[var(--foreground)]">0</span>
+        </div>
+        <button id="btnSound" type="button"
+          class="px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:opacity-80 active:scale-95 transition text-xs font-medium cursor-pointer">
+          音效:开
+        </button>
+        <button id="btnPause" type="button"
+          class="px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:opacity-80 active:scale-95 transition text-xs font-medium cursor-pointer">
+          暂停
+        </button>
+      </div>
+    </header>
+
+    <!-- Canvas Viewport -->
+    <div id="stageWrap" class="relative flex-1 w-full min-h-0 overflow-hidden bg-[#1e1b4b]">
+      <canvas id="gameCanvas" class="w-full h-full"></canvas>
+
+      <!-- Active HUD -->
+      <div id="hudOverlay" class="pointer-events-none absolute top-0 left-0 right-0 flex items-start justify-between px-2.5 pt-2 font-mono tabular-nums hidden">
+        <div class="flex flex-col gap-0.5 drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">
+          <div class="flex items-baseline gap-1">
+            <span id="hudSpeed" class="text-xl font-black text-white leading-none">0</span>
+            <span class="text-xs text-[#fde047] font-bold">km/h</span>
+          </div>
+          <div class="flex items-center gap-1.5 text-xs">
+            <span class="px-1 rounded bg-black/45 text-[#7dd3fc] font-bold" id="hudDist">0.0 km</span>
+            <span id="hudCombo" class="hidden px-1 rounded bg-[#f59e0b]/90 text-[#0f172a] font-black">x2</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col items-center drop-shadow-[0_1px_2px_rgba(0,0,0,0.95)]">
+          <span class="text-xs text-white/80 leading-none">时间</span>
+          <span id="hudTime" class="text-2xl font-black text-[#fef08a] leading-tight">40</span>
+        </div>
+
+        <div class="flex flex-col items-end gap-0.5 drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">
+          <span id="hudScore" class="text-base font-black text-white leading-none">00000</span>
+          <span id="hudTrack" class="text-xs px-1 rounded bg-black/45 text-white/90 font-bold">CP 1</span>
+        </div>
+      </div>
+
+      <!-- Event Toast (Near miss / Checkpoint / Crash) -->
+      <div id="eventToast" class="pointer-events-none absolute inset-x-0 top-[24%] flex flex-col items-center justify-center hidden">
+        <div id="eventTitle" class="font-mono font-black text-xl tracking-wider text-[#fde047] drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)]">CHECKPOINT!</div>
+        <div id="eventSub" class="text-xs font-bold text-white px-2.5 py-0.5 rounded-full bg-black/55 mt-0.5">+18s</div>
+      </div>
+
+      <!-- Title Overlay -->
+      <div id="titleOverlay" class="absolute inset-0 flex flex-col items-center justify-center px-4 text-center bg-gradient-to-b from-black/35 via-black/45 to-black/80">
+        <div class="mb-1.5 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-black/50 border border-[#facc15]/50 text-[#fde047] text-xs font-mono tracking-wider">
+          OUTRUN ARCADE
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-black tracking-[0.14em] text-white drop-shadow-[0_3px_0_#991b1b]">
+          极速超跑
+        </h1>
+        <div class="font-mono text-xs tracking-[0.32em] text-[#38bdf8] mt-1 mb-4 drop-shadow">
+          TURBO RACER
+        </div>
+
+        <!-- Track Selector -->
+        <div class="w-full max-w-[300px] mb-2.5">
+          <div class="text-xs text-white/75 mb-1 font-medium">选择赛道</div>
+          <div class="grid grid-cols-3 gap-1.5" id="trackPicker">
+            <button data-track="0" type="button" class="track-btn py-1.5 px-1 rounded-lg text-xs font-bold border transition cursor-pointer">落日海岸</button>
+            <button data-track="1" type="button" class="track-btn py-1.5 px-1 rounded-lg text-xs font-bold border transition cursor-pointer">霓虹都市</button>
+            <button data-track="2" type="button" class="track-btn py-1.5 px-1 rounded-lg text-xs font-bold border transition cursor-pointer">阿尔卑斯</button>
+          </div>
+        </div>
+
+        <!-- Car Selector -->
+        <div class="w-full max-w-[300px] mb-4">
+          <div class="text-xs text-white/75 mb-1 font-medium">选择跑车</div>
+          <div class="grid grid-cols-3 gap-1.5" id="carPicker">
+            <button data-car="0" type="button" class="car-btn py-1.5 px-1 rounded-lg text-xs font-bold border transition cursor-pointer">赤焰 GT</button>
+            <button data-car="1" type="button" class="car-btn py-1.5 px-1 rounded-lg text-xs font-bold border transition cursor-pointer">苍穹 RS</button>
+            <button data-car="2" type="button" class="car-btn py-1.5 px-1 rounded-lg text-xs font-bold border transition cursor-pointer">黑曜 V12</button>
+          </div>
+        </div>
+
+        <button id="btnStart" type="button"
+          class="w-48 py-3 rounded-xl font-bold text-base tracking-widest bg-[#ef4444] hover:bg-[#f87171] active:scale-95 text-white shadow-[0_4px_0_#991b1b] transition cursor-pointer">
+          点火发车
+        </button>
+
+        <div class="mt-4 text-xs text-white/75 leading-relaxed max-w-[290px]">
+          按住屏幕左/右或底部方向键转向 · 自动油门<br />
+          擦身超车与吃金币可攒满氮气 · 过检查点续命
+        </div>
+      </div>
+
+      <!-- Pause Overlay -->
+      <div id="pauseOverlay" class="absolute inset-0 flex flex-col items-center justify-center bg-black/65 backdrop-blur-[2px] hidden">
+        <div class="text-2xl font-black tracking-[0.25em] text-white mb-5">已暂停</div>
+        <div class="flex flex-col gap-2.5 w-44">
+          <button id="btnResume" type="button"
+            class="py-2.5 rounded-xl font-bold text-sm bg-[#38bdf8] text-[#0f172a] hover:bg-[#7dd3fc] active:scale-95 transition cursor-pointer">
+            继续狂飙
+          </button>
+          <button id="btnRestartPause" type="button"
+            class="py-2 rounded-xl font-bold text-sm bg-white/15 text-white border border-white/25 hover:bg-white/25 active:scale-95 transition cursor-pointer">
+            返回选车
+          </button>
+        </div>
+      </div>
+
+      <!-- Game Over Overlay -->
+      <div id="overOverlay" class="absolute inset-0 flex flex-col items-center justify-center px-6 bg-black/75 backdrop-blur-[2px] hidden">
+        <div id="overBadge" class="px-2.5 py-0.5 rounded-full bg-[#f59e0b]/25 border border-[#fde047]/60 text-[#fef08a] font-mono text-xs tracking-widest mb-2">
+          TIME UP
+        </div>
+        <div class="text-3xl font-black tracking-[0.2em] text-white mb-4">比赛结束</div>
+
+        <div class="w-full max-w-[260px] rounded-xl bg-[#0f172a]/90 border border-white/15 p-3.5 mb-5 font-mono tabular-nums text-xs space-y-2">
+          <div class="flex justify-between">
+            <span class="text-[#94a3b8]">最终得分</span>
+            <span id="overScore" class="text-[#fde047] font-bold text-sm">0</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-[#94a3b8]">历史最高</span>
+            <span id="overBest" class="text-white font-bold">0</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-[#94a3b8]">行驶里程</span>
+            <span id="overDist" class="text-[#7dd3fc] font-bold">0.0 km</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-[#94a3b8]">擦身超车</span>
+            <span id="overNear" class="text-[#86efac] font-bold">0 次</span>
+          </div>
+        </div>
+
+        <div class="flex gap-2.5 w-full max-w-[260px]">
+          <button id="btnRetry" type="button"
+            class="flex-1 py-2.5 rounded-xl font-bold text-sm bg-[#ef4444] hover:bg-[#f87171] active:scale-95 text-white shadow-[0_3px_0_#991b1b] transition cursor-pointer">
+            再来一局
+          </button>
+          <button id="btnMenu" type="button"
+            class="px-4 py-2.5 rounded-xl font-bold text-sm bg-white/15 text-white border border-white/25 hover:bg-white/25 active:scale-95 transition cursor-pointer">
+            选车
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Touch Control Bar -->
+    <footer class="flex items-center gap-2 px-2.5 py-2 border-t border-[var(--border)] bg-[var(--card)] shrink-0">
+      <!-- Left / Right buttons -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="btnLeft" type="button"
+          class="w-14 h-11 rounded-xl border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] font-black text-lg active:bg-[var(--primary)] active:text-[var(--primary-foreground)] active:scale-95 transition flex items-center justify-center cursor-pointer"
+          aria-label="左转">
+          ◀
+        </button>
+        <button id="btnRight" type="button"
+          class="w-14 h-11 rounded-xl border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] font-black text-lg active:bg-[var(--primary)] active:text-[var(--primary-foreground)] active:scale-95 transition flex items-center justify-center cursor-pointer"
+          aria-label="右转">
+          ▶
+        </button>
+      </div>
+
+      <!-- Nitro Meter & Button -->
+      <div class="flex-1 flex flex-col gap-1 min-w-0">
+        <div class="flex items-center justify-between text-xs font-mono leading-none px-0.5">
+          <span class="text-[var(--muted-foreground)] font-bold">氮气 N2O</span>
+          <span id="nitroPct" class="text-[var(--foreground)] font-bold tabular-nums">50%</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-[var(--background)] border border-[var(--border)] overflow-hidden">
+          <div id="nitroFill" class="h-full bg-gradient-to-r from-[#0284c7] via-[#38bdf8] to-[#a5f3fc] transition-all duration-75" style="width:50%"></div>
+        </div>
+      </div>
+
+      <button id="btnNitro" type="button"
+        class="h-11 px-3.5 rounded-xl font-black text-xs tracking-wider bg-[#0284c7] text-white shadow-[0_3px_0_#075985] active:translate-y-[1px] active:shadow-none disabled:opacity-40 transition shrink-0 cursor-pointer">
+        氮气
+      </button>
+    </footer>
+  </div>
+
+<script>
+(() => {
+  'use strict';
+
+  // ==================== TRACKS & CARS ====================
+  const TRACKS = [
+    {
+      name: '落日海岸',
+      skyTop: '#2b1055', skyMid: '#d946ef', skyBot: '#fb923c',
+      sunColor: '#fef08a', sunGlow: 'rgba(253,186,116,0.45)',
+      mtnFar: '#581c87', mtnNear: '#3b0764',
+      seaBand: '#0c4a6e',
+      grassA: '#15803d', grassB: '#166534',
+      rumbleA: '#ef4444', rumbleB: '#f8fafc',
+      roadA: '#334155', roadB: '#2b3748',
+      lane: '#f8fafc',
+      propType: 'palm',
+      fog: 'rgba(251,146,60,0.16)'
+    },
+    {
+      name: '霓虹都市',
+      skyTop: '#020617', skyMid: '#0f172a', skyBot: '#312e81',
+      sunColor: '#38bdf8', sunGlow: 'rgba(232,121,249,0.38)',
+      mtnFar: '#1e1b4b', mtnNear: '#0f172a',
+      seaBand: '#020617',
+      grassA: '#090d1a', grassB: '#0f172a',
+      rumbleA: '#06b6d4', rumbleB: '#e879f9',
+      roadA: '#1e293b', roadB: '#172030',
+      lane: '#38bdf8',
+      propType: 'lamp',
+      fog: 'rgba(139,92,246,0.18)'
+    },
+    {
+      name: '阿尔卑斯',
+      skyTop: '#0369a1', skyMid: '#38bdf8', skyBot: '#bae6fd',
+      sunColor: '#fef9c3', sunGlow: 'rgba(255,255,255,0.4)',
+      mtnFar: '#64748b', mtnNear: '#475569',
+      seaBand: '#e2e8f0',
+      grassA: '#16a34a', grassB: '#15803d',
+      rumbleA: '#dc2626', rumbleB: '#ffffff',
+      roadA: '#475569', roadB: '#3b4a5e',
+      lane: '#fde047',
+      propType: 'pine',
+      fog: 'rgba(224,242,254,0.22)'
+    }
+  ];
+
+  const CARS = [
+    { name: '赤焰 GT', body: '#ef4444', dark: '#991b1b', hi: '#fca5a5', stripe: '#f8fafc', maxSpd: 12600, accel: 6400, steer: 2.35 },
+    { name: '苍穹 RS', body: '#0ea5e9', dark: '#0369a1', hi: '#bae6fd', stripe: '#fef08a', maxSpd: 12200, accel: 6800, steer: 2.75 },
+    { name: '黑曜 V12', body: '#facc15', dark: '#a16207', hi: '#fef9c3', stripe: '#0f172a', maxSpd: 13400, accel: 6000, steer: 2.15 }
+  ];
+
+  let selTrack = 0;
+  let selCar = 0;
+
+  // ==================== CONSTANTS ====================
+  const SEG_LEN = 200;
+  const ROAD_W = 2000;
+  const CAM_H = 1050;
+  const DRAW_DIST = 140;
+  const LANES = 3;
+  const CHECKPOINT_SEGS = 210;
+  const TOTAL_SEGS = 420; // looping circuit
+
+  // ==================== AUDIO ENGINE ====================
+  class CarAudio {
+    constructor() {
+      this.ctx = null;
+      this.enabled = true;
+      this.engOsc = null;
+      this.engGain = null;
+      this.noiseBuf = null;
+    }
+    unlock() {
+      if (!this.ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        this.ctx = new AC();
+        this.noiseBuf = this.ctx.createBuffer(1, this.ctx.sampleRate * 0.4, this.ctx.sampleRate);
+        const d = this.noiseBuf.getChannelData(0);
+        for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      }
+      if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+      if (this.ctx && !this.engOsc) {
+        this.engOsc = this.ctx.createOscillator();
+        this.engGain = this.ctx.createGain();
+        const filt = this.ctx.createBiquadFilter();
+        filt.type = 'lowpass';
+        filt.frequency.value = 340;
+        this.engOsc.type = 'sawtooth';
+        this.engOsc.frequency.value = 55;
+        this.engGain.gain.value = 0;
+        this.engOsc.connect(filt);
+        filt.connect(this.engGain);
+        this.engGain.connect(this.ctx.destination);
+        this.engOsc.start();
+      }
+    }
+    setEngine(ratio, active, nitro) {
+      if (!this.engOsc || !this.engGain || !this.ctx) return;
+      const now = this.ctx.currentTime;
+      if (!this.enabled || !active || this.ctx.state !== 'running') {
+        this.engGain.gain.setTargetAtTime(0, now, 0.05);
+        return;
+      }
+      const freq = 48 + ratio * 115 + (nitro ? 35 : 0);
+      this.engOsc.frequency.setTargetAtTime(freq, now, 0.04);
+      this.engGain.gain.setTargetAtTime(0.028 + ratio * 0.018 + (nitro ? 0.016 : 0), now, 0.05);
+    }
+    tone(f1, f2, dur, type = 'triangle', vol = 0.055) {
+      if (!this.enabled || !this.ctx || this.ctx.state !== 'running') return;
+      const now = this.ctx.currentTime;
+      const o = this.ctx.createOscillator();
+      const g = this.ctx.createGain();
+      o.type = type;
+      o.frequency.setValueAtTime(f1, now);
+      if (f2) o.frequency.exponentialRampToValueAtTime(Math.max(25, f2), now + dur);
+      g.gain.setValueAtTime(vol, now);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+      o.connect(g); g.connect(this.ctx.destination);
+      o.start(now); o.stop(now + dur + 0.01);
+    }
+    crash() {
+      if (!this.enabled || !this.ctx || !this.noiseBuf || this.ctx.state !== 'running') return;
+      const now = this.ctx.currentTime;
+      const s = this.ctx.createBufferSource(); s.buffer = this.noiseBuf;
+      const f = this.ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 900;
+      const g = this.ctx.createGain(); g.gain.setValueAtTime(0.18, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+      s.connect(f); f.connect(g); g.connect(this.ctx.destination);
+      s.start(now); s.stop(now + 0.36);
+      this.tone(130, 38, 0.3, 'sawtooth', 0.08);
+    }
+    coin() { this.tone(988, 1318, 0.08, 'square', 0.04); }
+    nearMiss() { this.tone(660, 1080, 0.12, 'triangle', 0.055); }
+    checkpoint() {
+      this.tone(523, 523, 0.09, 'square', 0.05);
+      setTimeout(() => this.tone(659, 659, 0.09, 'square', 0.05), 85);
+      setTimeout(() => this.tone(784, 1046, 0.18, 'square', 0.06), 170);
+    }
+    nitro() { this.tone(180, 520, 0.25, 'sawtooth', 0.05); }
+  }
+  const sfx = new CarAudio();
+
+  // ==================== DOM REFS ====================
+  const canvas = document.getElementById('gameCanvas');
+  const ctx = canvas.getContext('2d');
+  const stageWrap = document.getElementById('stageWrap');
+  const topBest = document.getElementById('topBest');
+  const btnSound = document.getElementById('btnSound');
+  const btnPause = document.getElementById('btnPause');
+  const btnLeft = document.getElementById('btnLeft');
+  const btnRight = document.getElementById('btnRight');
+  const btnNitro = document.getElementById('btnNitro');
+  const nitroFill = document.getElementById('nitroFill');
+  const nitroPct = document.getElementById('nitroPct');
+
+  const hudOverlay = document.getElementById('hudOverlay');
+  const hudSpeed = document.getElementById('hudSpeed');
+  const hudDist = document.getElementById('hudDist');
+  const hudCombo = document.getElementById('hudCombo');
+  const hudTime = document.getElementById('hudTime');
+  const hudScore = document.getElementById('hudScore');
+  const hudTrack = document.getElementById('hudTrack');
+
+  const eventToast = document.getElementById('eventToast');
+  const eventTitle = document.getElementById('eventTitle');
+  const eventSub = document.getElementById('eventSub');
+
+  const titleOverlay = document.getElementById('titleOverlay');
+  const pauseOverlay = document.getElementById('pauseOverlay');
+  const overOverlay = document.getElementById('overOverlay');
+  const overBadge = document.getElementById('overBadge');
+  const overScore = document.getElementById('overScore');
+  const overBest = document.getElementById('overBest');
+  const overDist = document.getElementById('overDist');
+  const overNear = document.getElementById('overNear');
+
+  let bestScore = 0;
+  try { bestScore = parseInt(localStorage.getItem('turbo_racer_best') || '0', 10) || 0; } catch (_) {}
+  topBest.textContent = String(bestScore);
+
+  function refreshPickers() {
+    document.querySelectorAll('.track-btn').forEach(btn => {
+      const on = Number(btn.dataset.track) === selTrack;
+      btn.className = `track-btn py-1.5 px-1 rounded-lg text-xs font-bold border transition cursor-pointer ${
+        on ? 'bg-[#38bdf8] text-[#0f172a] border-[#7dd3fc]' : 'bg-black/45 text-white/85 border-white/20 hover:bg-black/65'
+      }`;
+    });
+    document.querySelectorAll('.car-btn').forEach(btn => {
+      const on = Number(btn.dataset.car) === selCar;
+      btn.className = `car-btn py-1.5 px-1 rounded-lg text-xs font-bold border transition cursor-pointer ${
+        on ? 'bg-[#facc15] text-[#0f172a] border-[#fef08a]' : 'bg-black/45 text-white/85 border-white/20 hover:bg-black/65'
+      }`;
+    });
+  }
+  document.querySelectorAll('.track-btn').forEach(b => b.addEventListener('click', () => {
+    selTrack = Number(b.dataset.track); refreshPickers();
+  }));
+  document.querySelectorAll('.car-btn').forEach(b => b.addEventListener('click', () => {
+    selCar = Number(b.dataset.car); refreshPickers();
+  }));
+  refreshPickers();
+
+  // ==================== RESIZE ====================
+  let W = 360, H = 600;
+  function resize() {
+    const rect = stageWrap.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+    canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+    W = canvas.width;
+    H = canvas.height;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  // ==================== ROAD GENERATION ====================
+  let segments = [];
+  let traffic = [];
+  let pickups = [];
+  let particles = [];
+
+  function buildRoad() {
+    segments = [];
+    for (let i = 0; i < TOTAL_SEGS; i++) {
+      let curve = 0;
+      let hill = 0;
+      if (i > 25 && i < 70) curve = 2.4 * Math.sin(((i - 25) / 45) * Math.PI);
+      else if (i > 85 && i < 140) curve = -3.0 * Math.sin(((i - 85) / 55) * Math.PI);
+      else if (i > 165 && i < 205) curve = 2.0 * Math.sin(((i - 165) / 40) * Math.PI);
+      else if (i > 230 && i < 290) curve = -2.8 * Math.sin(((i - 230) / 60) * Math.PI);
+      else if (i > 315 && i < 375) curve = 3.2 * Math.sin(((i - 315) / 60) * Math.PI);
+
+      hill = Math.sin(i * 0.055) * 420 + Math.cos(i * 0.025) * 320;
+      if (i < 12 || i > TOTAL_SEGS - 12) hill *= 0.15;
+
+      const props = [];
+      if (i % 4 === 0) {
+        props.push({ offset: -1.35 - Math.random() * 0.55, kind: 'main' });
+        props.push({ offset: 1.35 + Math.random() * 0.55, kind: 'main' });
+      }
+      if (i % 19 === 0 && i > 10) {
+        props.push({ offset: Math.random() < 0.5 ? -2.2 : 2.2, kind: 'sign' });
+      }
+      const isCP = i === CHECKPOINT_SEGS || i === 0;
+      segments.push({ index: i, curve, y: hill, props, isCP });
+    }
+  }
+
+  const TRAFFIC_COLORS = [
+    { body: '#e2e8f0', dark: '#64748b', kind: 'sedan' },
+    { body: '#22c55e', dark: '#15803d', kind: 'coupe' },
+    { body: '#f97316', dark: '#9a3412', kind: 'sedan' },
+    { body: '#a855f7', dark: '#6b21a8', kind: 'coupe' },
+    { body: '#cbd5e1', dark: '#475569', kind: 'truck' }
+  ];
+
+  function spawnTraffic() {
+    traffic = [];
+    const laneOffsets = [-0.66, 0, 0.66];
+    for (let i = 0; i < 20; i++) {
+      const style = TRAFFIC_COLORS[Math.floor(Math.random() * TRAFFIC_COLORS.length)];
+      const lane = laneOffsets[i % 3] + (Math.random() - 0.5) * 0.06;
+      traffic.push({
+        z: (25 + i * 19 + Math.random() * 6) * SEG_LEN,
+        offset: lane,
+        speed: style.kind === 'truck' ? 3200 + Math.random() * 900 : 4200 + Math.random() * 2400,
+        style,
+        passed: false,
+        nearCool: 0
+      });
+    }
+  }
+
+  function spawnPickups() {
+    pickups = [];
+    const laneOffsets = [-0.66, 0, 0.66];
+    for (let i = 0; i < 28; i++) {
+      const lane = laneOffsets[Math.floor(Math.random() * 3)];
+      const isNitro = i % 5 === 0;
+      pickups.push({
+        z: (18 + i * 14) * SEG_LEN,
+        offset: lane,
+        kind: isNitro ? 'nitro' : 'coin',
+        collected: false
+      });
+    }
+  }
+
+  // ==================== GAME STATE ====================
+  const state = {
+    mode: 'title', // title | playing | paused | over
+    time: 0,
+    pos: 0,
+    totalDist: 0,
+    speed: 0,
+    playerX: 0, // -1 .. 1 road center; >1.05 off-road
+    steerAngle: 0,
+    skyOffset: 0,
+    nitro: 50,
+    nitroActive: false,
+    score: 0,
+    timeLeft: 42,
+    cpCount: 1,
+    nextCpDist: CHECKPOINT_SEGS * SEG_LEN,
+    combo: 0,
+    comboTimer: 0,
+    nearCount: 0,
+    shake: 0,
+    crashTimer: 0,
+    toastTimer: 0
+  };
+
+  function showToast(title, sub, dur = 1.4, color = '#fde047') {
+    eventTitle.textContent = title;
+    eventTitle.style.color = color;
+    eventSub.textContent = sub;
+    eventToast.classList.remove('hidden');
+    state.toastTimer = dur;
+  }
+
+  // ==================== INPUT ====================
+  const input = { left: false, right: false, nitro: false, touchSteer: 0 };
+  const keys = {};
+
+  function bindHold(el, prop) {
+    const on = (e) => { e.preventDefault(); sfx.unlock(); input[prop] = true; };
+    const off = (e) => { e.preventDefault(); input[prop] = false; };
+    el.addEventListener('pointerdown', on);
+    el.addEventListener('pointerup', off);
+    el.addEventListener('pointerleave', off);
+    el.addEventListener('pointercancel', off);
+  }
+  bindHold(btnLeft, 'left');
+  bindHold(btnRight, 'right');
+
+  btnNitro.addEventListener('pointerdown', (e) => {
+    e.preventDefault(); sfx.unlock();
+    if (state.mode === 'playing' && state.nitro >= 15) {
+      input.nitro = true;
+      sfx.nitro();
+    }
+  });
+  const endNitro = () => { input.nitro = false; };
+  btnNitro.addEventListener('pointerup', endNitro);
+  btnNitro.addEventListener('pointercancel', endNitro);
+  btnNitro.addEventListener('pointerleave', endNitro);
+
+  // Also allow steering by touching/dragging left or right side of canvas!
+  let cPointerId = null;
+  let cStartX = 0;
+  canvas.addEventListener('pointerdown', (e) => {
+    sfx.unlock();
+    if (state.mode !== 'playing') return;
+    cPointerId = e.pointerId;
+    cStartX = e.clientX;
+    const rect = canvas.getBoundingClientRect();
+    const rel = (e.clientX - rect.left) / Math.max(1, rect.width);
+    input.touchSteer = rel < 0.5 ? -1 : 1;
+    canvas.setPointerCapture?.(e.pointerId);
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    if (e.pointerId !== cPointerId || state.mode !== 'playing') return;
+    const dx = e.clientX - cStartX;
+    if (Math.abs(dx) > 12) {
+      input.touchSteer = Math.max(-1, Math.min(1, dx / 48));
+    }
+  });
+  const endCanvasPtr = (e) => {
+    if (e.pointerId === cPointerId) {
+      cPointerId = null;
+      input.touchSteer = 0;
+    }
+  };
+  canvas.addEventListener('pointerup', endCanvasPtr);
+  canvas.addEventListener('pointercancel', endCanvasPtr);
+
+  window.addEventListener('keydown', (e) => {
+    keys[e.code] = true;
+    if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Space'].includes(e.code)) e.preventDefault();
+    if (e.code === 'Space' && state.mode === 'playing' && state.nitro >= 15) {
+      if (!input.nitro) sfx.nitro();
+      input.nitro = true;
+    }
+    if (e.code === 'KeyP' || e.code === 'Escape') {
+      if (state.mode === 'playing' || state.mode === 'paused') togglePause();
+    }
+    if (e.code === 'KeyM') toggleSound();
+  });
+  window.addEventListener('keyup', (e) => {
+    keys[e.code] = false;
+    if (e.code === 'Space') input.nitro = false;
+  });
+
+  function toggleSound() {
+    sfx.enabled = !sfx.enabled;
+    btnSound.textContent = sfx.enabled ? '音效:开' : '音效:关';
+  }
+  function togglePause() {
+    if (state.mode === 'playing') {
+      state.mode = 'paused';
+      pauseOverlay.classList.remove('hidden');
+      btnPause.textContent = '继续';
+      sfx.setEngine(0, false, false);
+    } else if (state.mode === 'paused') {
+      state.mode = 'playing';
+      pauseOverlay.classList.add('hidden');
+      btnPause.textContent = '暂停';
+    }
+  }
+
+  function startGame() {
+    sfx.unlock();
+    buildRoad();
+    spawnTraffic();
+    spawnPickups();
+    particles = [];
+    Object.assign(state, {
+      mode: 'playing',
+      pos: 0,
+      totalDist: 0,
+      speed: 2200,
+      playerX: 0,
+      steerAngle: 0,
+      skyOffset: 0,
+      nitro: 55,
+      nitroActive: false,
+      score: 0,
+      timeLeft: 42,
+      cpCount: 1,
+      nextCpDist: CHECKPOINT_SEGS * SEG_LEN,
+      combo: 0,
+      comboTimer: 0,
+      nearCount: 0,
+      shake: 0,
+      crashTimer: 0,
+      toastTimer: 0
+    });
+    titleOverlay.classList.add('hidden');
+    pauseOverlay.classList.add('hidden');
+    overOverlay.classList.add('hidden');
+    hudOverlay.classList.remove('hidden');
+    btnPause.textContent = '暂停';
+    showToast('GO!', `${TRACKS[selTrack].name} · ${CARS[selCar].name}`, 1.2, '#4ade80');
+  }
+
+  function backToMenu() {
+    state.mode = 'title';
+    sfx.setEngine(0, false, false);
+    pauseOverlay.classList.add('hidden');
+    overOverlay.classList.add('hidden');
+    hudOverlay.classList.add('hidden');
+    titleOverlay.classList.remove('hidden');
+    btnPause.textContent = '暂停';
+  }
+
+  function finishGame() {
+    state.mode = 'over';
+    sfx.setEngine(0, false, false);
+    if (state.score > bestScore) {
+      bestScore = state.score;
+      topBest.textContent = String(bestScore);
+      try { localStorage.setItem('turbo_racer_best', String(bestScore)); } catch (_) {}
+      overBadge.textContent = '★ NEW RECORD ★';
+    } else {
+      overBadge.textContent = 'TIME UP';
+    }
+    overScore.textContent = String(state.score);
+    overBest.textContent = String(bestScore);
+    overDist.textContent = `${(state.totalDist / 10000).toFixed(1)} km`;
+    overNear.textContent = `${state.nearCount} 次`;
+    overOverlay.classList.remove('hidden');
+  }
+
+  document.getElementById('btnStart').addEventListener('click', startGame);
+  document.getElementById('btnRetry').addEventListener('click', startGame);
+  document.getElementById('btnMenu').addEventListener('click', backToMenu);
+  document.getElementById('btnResume').addEventListener('click', togglePause);
+  document.getElementById('btnRestartPause').addEventListener('click', backToMenu);
+  btnPause.addEventListener('click', () => {
+    if (state.mode === 'playing' || state.mode === 'paused') togglePause();
+  });
+  btnSound.addEventListener('click', () => { sfx.unlock(); toggleSound(); });
+
+  // ==================== UPDATE ====================
+  const trackLen = TOTAL_SEGS * SEG_LEN;
+  function findSeg(z) {
+    const idx = Math.floor(((z % trackLen) + trackLen) % trackLen / SEG_LEN);
+    return segments[idx];
+  }
+
+  function update(dt) {
+    state.time += dt;
+    if (state.mode === 'title') {
+      // Smooth live demo cruising behind title overlay
+      state.pos = (state.pos + 5600 * dt) % trackLen;
+      const seg = findSeg(state.pos);
+      state.skyOffset += seg.curve * 0.6 * dt;
+      return;
+    }
+    if (state.mode !== 'playing') return;
+
+    const car = CARS[selCar];
+    const seg = findSeg(state.pos);
+
+    // Timer
+    state.timeLeft -= dt;
+    if (state.timeLeft <= 0) {
+      state.timeLeft = 0;
+      finishGame();
+      return;
+    }
+
+    // Nitro logic
+    if (input.nitro && state.nitro > 1 && state.crashTimer <= 0) {
+      state.nitroActive = true;
+      state.nitro = Math.max(0, state.nitro - 28 * dt);
+      if (state.nitro <= 0.5) input.nitro = false;
+    } else {
+      state.nitroActive = false;
+      state.nitro = Math.min(100, state.nitro + 3.5 * dt);
+    }
+
+    // Target speed & acceleration
+    const offRoad = Math.abs(state.playerX) > 1.04;
+    let targetMax = state.nitroActive ? car.maxSpd * 1.32 : car.maxSpd;
+    if (offRoad) targetMax *= 0.52;
+    if (state.crashTimer > 0) {
+      state.crashTimer -= dt;
+      targetMax *= 0.35;
+    }
+    const accel = state.nitroActive ? car.accel * 1.9 : car.accel;
+    if (state.speed < targetMax) state.speed = Math.min(targetMax, state.speed + accel * dt);
+    else state.speed = Math.max(targetMax, state.speed - accel * 0.9 * dt);
+
+    const speedRatio = state.speed / car.maxSpd;
+
+    // Advance road
+    const dz = state.speed * dt;
+    state.pos = (state.pos + dz) % trackLen;
+    state.totalDist += dz;
+    state.score += Math.floor(dz * 0.012 * (state.nitroActive ? 1.8 : 1));
+
+    // Steering
+    let steerDir = 0;
+    if (input.left || keys.ArrowLeft || keys.KeyA) steerDir -= 1;
+    if (input.right || keys.ArrowRight || keys.KeyD) steerDir += 1;
+    if (steerDir === 0 && input.touchSteer !== 0) steerDir = input.touchSteer;
+
+    state.steerAngle += (steerDir - state.steerAngle) * Math.min(1, dt * 11);
+    const dx = steerDir * car.steer * (0.4 + speedRatio * 0.8) * dt;
+    state.playerX += dx;
+    // Centrifugal curve pull
+    state.playerX -= seg.curve * 0.19 * speedRatio * dt;
+    state.playerX = Math.max(-1.65, Math.min(1.65, state.playerX));
+    state.skyOffset += seg.curve * speedRatio * 0.65 * dt;
+
+    // Off-road gravel sparks & rumble
+    if (offRoad && state.speed > 2000) {
+      state.shake = Math.max(state.shake, 2.2);
+      if (Math.random() < 0.7) {
+        particles.push({
+          x: W / 2 + (Math.random() - 0.5) * W * 0.24,
+          y: H - H * 0.09,
+          vx: (Math.random() - 0.5) * 140,
+          vy: -40 - Math.random() * 80,
+          life: 0.28, size: 4 + Math.random() * 4, color: '#d4b475'
+        });
+      }
+    }
+
+    // Drift smoke on hard steering
+    if (Math.abs(state.steerAngle) > 0.65 && state.speed > 7000 && Math.random() < 0.65) {
+      particles.push({
+        x: W / 2 + (Math.random() < 0.5 ? -W * 0.08 : W * 0.08),
+        y: H - H * 0.08,
+        vx: -state.steerAngle * 90 + (Math.random() - 0.5) * 30,
+        vy: -25 - Math.random() * 40,
+        life: 0.32, size: 6 + Math.random() * 5, color: 'rgba(241,245,249,0.55)'
+      });
+    }
+
+    // Checkpoint check
+    if (state.totalDist >= state.nextCpDist) {
+      state.cpCount++;
+      state.nextCpDist += CHECKPOINT_SEGS * SEG_LEN;
+      const addTime = Math.max(15, 22 - Math.floor(state.cpCount / 2));
+      state.timeLeft += addTime;
+      state.score += 1000;
+      sfx.checkpoint();
+      showToast(`CHECKPOINT ${state.cpCount}!`, `+${addTime}s · 得分 +1000`, 1.7, '#4ade80');
+      // Cycle scenic track every 2 checkpoints for fresh variety
+      if (state.cpCount % 2 === 1) {
+        selTrack = (selTrack + 1) % TRACKS.length;
+      }
+    }
+
+    // Traffic update & collision / near miss
+    const playerZ = (state.pos + 3 * SEG_LEN) % trackLen;
+    for (const tc of traffic) {
+      tc.z = (tc.z + tc.speed * dt) % trackLen;
+      if (tc.nearCool > 0) tc.nearCool -= dt;
+
+      let diffZ = tc.z - playerZ;
+      if (diffZ < -trackLen / 2) diffZ += trackLen;
+      if (diffZ > trackLen / 2) diffZ -= trackLen;
+
+      if (Math.abs(diffZ) < SEG_LEN * 0.85) {
+        const hitW = tc.style.kind === 'truck' ? 0.34 : 0.28;
+        const dxCar = Math.abs(state.playerX - tc.offset);
+        if (dxCar < hitW && state.crashTimer <= 0) {
+          // Collision!
+          state.crashTimer = 0.7;
+          state.speed *= 0.32;
+          state.shake = 12;
+          state.combo = 0;
+          state.playerX += state.playerX < tc.offset ? -0.32 : 0.32;
+          tc.z = (tc.z + 20 * SEG_LEN) % trackLen;
+          sfx.crash();
+          showToast('撞车!', '速度下降', 0.85, '#f87171');
+          for (let k = 0; k < 14; k++) {
+            particles.push({
+              x: W / 2 + (Math.random() - 0.5) * 60,
+              y: H - H * 0.14,
+              vx: (Math.random() - 0.5) * 280,
+              vy: -60 - Math.random() * 190,
+              life: 0.45, size: 5 + Math.random() * 5,
+              color: k % 2 ? '#fde047' : '#ef4444'
+            });
+          }
+        } else if (dxCar < 0.62 && tc.nearCool <= 0 && state.speed > 5800 && diffZ < 0) {
+          // Near miss bonus!
+          tc.nearCool = 1.5;
+          state.nearCount++;
+          state.combo++;
+          state.comboTimer = 3.2;
+          const mult = Math.min(6, 1 + Math.floor(state.combo / 2));
+          const bonus = 200 * mult;
+          state.score += bonus;
+          state.nitro = Math.min(100, state.nitro + 12);
+          sfx.nearMiss();
+          showToast(`擦身超车 x${mult}!`, `+${bonus} · 氮气 +12%`, 0.9, '#38bdf8');
+        }
+      }
+    }
+
+    // Pickups
+    for (const pk of pickups) {
+      let diffZ = pk.z - playerZ;
+      if (diffZ < -trackLen / 2) diffZ += trackLen;
+      if (diffZ > trackLen / 2) diffZ -= trackLen;
+      if (pk.collected && diffZ < -20 * SEG_LEN) pk.collected = false;
+      if (!pk.collected && Math.abs(diffZ) < SEG_LEN * 1.1 && Math.abs(state.playerX - pk.offset) < 0.34) {
+        pk.collected = true;
+        if (pk.kind === 'coin') {
+          state.score += 150;
+          state.nitro = Math.min(100, state.nitro + 4);
+          sfx.coin();
+        } else {
+          state.nitro = Math.min(100, state.nitro + 32);
+          state.score += 300;
+          sfx.checkpoint();
+          showToast('氮气补充!', 'N2O +32%', 0.9, '#38bdf8');
+        }
+      }
+    }
+
+    if (state.comboTimer > 0) {
+      state.comboTimer -= dt;
+      if (state.comboTimer <= 0) state.combo = 0;
+    }
+    if (state.shake > 0) state.shake = Math.max(0, state.shake - dt * 28);
+    if (state.toastTimer > 0) {
+      state.toastTimer -= dt;
+      if (state.toastTimer <= 0) eventToast.classList.add('hidden');
+    }
+
+    // Particles
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt;
+      if (p.life <= 0) particles.splice(i, 1);
+    }
+
+    // Audio & HUD
+    sfx.setEngine(Math.min(1, speedRatio), true, state.nitroActive);
+    hudSpeed.textContent = String(Math.round((state.speed / 13400) * 320));
+    hudDist.textContent = `${(state.totalDist / 10000).toFixed(1)} km`;
+    hudTime.textContent = String(Math.ceil(state.timeLeft));
+    hudTime.classList.toggle('text-[#f87171]', state.timeLeft <= 8);
+    hudTime.classList.toggle('blink', state.timeLeft <= 6);
+    hudScore.textContent = String(state.score).padStart(5, '0');
+    hudTrack.textContent = `CP ${state.cpCount}`;
+    if (state.combo >= 2 && state.comboTimer > 0) {
+      hudCombo.textContent = `连击 x${Math.min(6, 1 + Math.floor(state.combo / 2))}`;
+      hudCombo.classList.remove('hidden');
+    } else {
+      hudCombo.classList.add('hidden');
+    }
+    const np = Math.round(state.nitro);
+    nitroPct.textContent = `${np}%`;
+    nitroFill.style.width = `${np}%`;
+    btnNitro.disabled = state.nitro < 15 && !state.nitroActive;
+    if (state.score > bestScore) {
+      topBest.textContent = String(state.score);
+    }
+  }
+
+  // ==================== RENDERING (PSEUDO-3D ROAD) ====================
+  function drawPoly(x1, y1, w1, x2, y2, w2, color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(x1 - w1, y1);
+    ctx.lineTo(x2 - w2, y2);
+    ctx.lineTo(x2 + w2, y2);
+    ctx.lineTo(x1 + w1, y1);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  function drawSkyAndMountains(tr, horizonY) {
+    const grad = ctx.createLinearGradient(0, 0, 0, horizonY);
+    grad.addColorStop(0, tr.skyTop);
+    grad.addColorStop(0.58, tr.skyMid);
+    grad.addColorStop(1, tr.skyBot);
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, horizonY + 4);
+
+    // Sun / Neon disc
+    const sx = W * 0.5 - ((state.skyOffset * 18) % W) * 0.25;
+    const sy = horizonY * 0.62;
+    const sr = Math.min(W, H) * 0.14;
+    ctx.fillStyle = tr.sunGlow;
+    ctx.beginPath(); ctx.arc(sx, sy, sr * 1.45, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = tr.sunColor;
+    ctx.beginPath(); ctx.arc(sx, sy, sr, 0, Math.PI * 2); ctx.fill();
+    // Retro scanline stripes across lower half of sun
+    ctx.fillStyle = tr.skyMid;
+    for (let k = 0; k < 4; k++) {
+      ctx.fillRect(sx - sr, sy + sr * (0.18 + k * 0.2), sr * 2, sr * 0.06);
+    }
+
+    // Parallax mountain ridge (far & near)
+    const drawRidge = (amp, freq, off, color, baseY) => {
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(0, horizonY + 6);
+      for (let x = 0; x <= W + 12; x += 12) {
+        const v = Math.sin((x + off) * freq) * amp + Math.cos((x + off) * freq * 2.1) * (amp * 0.4);
+        ctx.lineTo(x, baseY - Math.abs(v));
+      }
+      ctx.lineTo(W, horizonY + 6);
+      ctx.closePath();
+      ctx.fill();
+    };
+    drawRidge(H * 0.1, 0.011, state.skyOffset * 55, tr.mtnFar, horizonY + 2);
+    drawRidge(H * 0.055, 0.019, state.skyOffset * 110 + 90, tr.mtnNear, horizonY + 3);
+    ctx.fillStyle = tr.seaBand;
+    ctx.fillRect(0, horizonY, W, 6);
+  }
+
+  function drawProp(x, y, scale, kind, tr) {
+    const h = 1100 * scale;
+    if (h < 4) return;
+    if (kind === 'sign') {
+      const sw = 260 * scale, sh = 140 * scale;
+      ctx.fillStyle = '#64748b';
+      ctx.fillRect(x - sw * 0.08, y - h * 0.55, sw * 0.16, h * 0.55);
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(x - sw / 2, y - h * 0.55 - sh, sw, sh);
+      ctx.strokeStyle = tr.rumbleA;
+      ctx.lineWidth = Math.max(1, 14 * scale);
+      ctx.strokeRect(x - sw / 2, y - h * 0.55 - sh, sw, sh);
+      return;
+    }
+    if (tr.propType === 'palm') {
+      ctx.fillStyle = '#78350f';
+      ctx.fillRect(x - 30 * scale, y - h * 0.85, 60 * scale, h * 0.85);
+      ctx.fillStyle = '#15803d';
+      ctx.beginPath(); ctx.ellipse(x, y - h * 0.86, 260 * scale, 75 * scale, -0.25, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#22c55e';
+      ctx.beginPath(); ctx.ellipse(x, y - h * 0.9, 210 * scale, 55 * scale, 0.25, 0, Math.PI * 2); ctx.fill();
+    } else if (tr.propType === 'lamp') {
+      ctx.fillStyle = '#475569';
+      ctx.fillRect(x - 18 * scale, y - h * 0.95, 36 * scale, h * 0.95);
+      ctx.fillStyle = '#e879f9';
+      ctx.beginPath(); ctx.arc(x, y - h * 0.95, 70 * scale, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath(); ctx.arc(x, y - h * 0.95, 32 * scale, 0, Math.PI * 2); ctx.fill();
+    } else {
+      ctx.fillStyle = '#78350f';
+      ctx.fillRect(x - 28 * scale, y - h * 0.22, 56 * scale, h * 0.22);
+      ctx.fillStyle = '#14532d';
+      ctx.beginPath();
+      ctx.moveTo(x, y - h); ctx.lineTo(x - 220 * scale, y - h * 0.2); ctx.lineTo(x + 220 * scale, y - h * 0.2);
+      ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#f8fafc';
+      ctx.beginPath();
+      ctx.moveTo(x, y - h); ctx.lineTo(x - 78 * scale, y - h * 0.72); ctx.lineTo(x + 78 * scale, y - h * 0.72);
+      ctx.closePath(); ctx.fill();
+    }
+  }
+
+  function drawTrafficCar(x, y, scale, style) {
+    const isTruck = style.kind === 'truck';
+    const w = (isTruck ? 380 : 310) * scale;
+    const h = (isTruck ? 300 : 175) * scale;
+    if (w < 4) return;
+    // Shadow
+    ctx.fillStyle = 'rgba(0,0,0,0.42)';
+    ctx.fillRect(x - w * 0.56, y - h * 0.08, w * 1.12, h * 0.16);
+    // Tires
+    ctx.fillStyle = '#09090b';
+    ctx.fillRect(x - w * 0.52, y - h * 0.22, w * 0.16, h * 0.22);
+    ctx.fillRect(x + w * 0.36, y - h * 0.22, w * 0.16, h * 0.22);
+    // Main body
+    ctx.fillStyle = style.body;
+    ctx.fillRect(x - w * 0.5, y - h * 0.62, w, h * 0.45);
+    ctx.fillStyle = style.dark;
+    ctx.fillRect(x - w * 0.5, y - h * 0.24, w, h * 0.1);
+    // Cabin / cargo
+    if (isTruck) {
+      ctx.fillStyle = '#f1f5f9';
+      ctx.fillRect(x - w * 0.48, y - h * 1.0, w * 0.96, h * 0.65);
+      ctx.fillStyle = '#ef4444';
+      ctx.fillRect(x - w * 0.48, y - h * 0.52, w * 0.96, h * 0.1);
+    } else {
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(x - w * 0.34, y - h * 0.92, w * 0.68, h * 0.32);
+      ctx.fillStyle = style.body;
+      ctx.fillRect(x - w * 0.3, y - h * 0.98, w * 0.6, h * 0.08);
+    }
+    // Tail lights
+    ctx.fillStyle = '#ef4444';
+    ctx.fillRect(x - w * 0.44, y - h * 0.46, w * 0.18, h * 0.11);
+    ctx.fillRect(x + w * 0.26, y - h * 0.46, w * 0.18, h * 0.11);
+  }
+
+  function drawPickup(x, y, scale, kind) {
+    const r = 100 * scale;
+    if (r < 2) return;
+    const bob = Math.sin(state.time * 8) * 18 * scale;
+    if (kind === 'coin') {
+      ctx.fillStyle = '#fde047';
+      ctx.beginPath(); ctx.arc(x, y - r * 1.1 + bob, r * 0.85, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#ca8a04';
+      ctx.beginPath(); ctx.arc(x, y - r * 1.1 + bob, r * 0.5, 0, Math.PI * 2); ctx.fill();
+    } else {
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillRect(x - r * 0.6, y - r * 2.0 + bob, r * 1.2, r * 1.5);
+      ctx.fillStyle = '#f0f9ff';
+      ctx.fillRect(x - r * 0.3, y - r * 1.7 + bob, r * 0.6, r * 0.9);
+    }
+  }
+
+  function drawPlayerCar() {
+    const car = CARS[selCar];
+    const px = W * 0.5;
+    const py = H - H * 0.075;
+    const w = Math.min(W * 0.34, 138);
+    const h = w * 0.52;
+    const bounce = state.speed > 500 ? Math.sin(state.time * 28) * (state.nitroActive ? 2.8 : 1.3) : 0;
+
+    ctx.save();
+    ctx.translate(px, py + bounce);
+    ctx.rotate(state.steerAngle * 0.085);
+
+    // Ground shadow
+    ctx.fillStyle = 'rgba(0,0,0,0.48)';
+    ctx.beginPath(); ctx.ellipse(0, h * 0.04, w * 0.56, h * 0.16, 0, 0, Math.PI * 2); ctx.fill();
+
+    // Tires
+    ctx.fillStyle = '#09090b';
+    ctx.fillRect(-w * 0.52, -h * 0.25, w * 0.2, h * 0.28);
+    ctx.fillRect(w * 0.32, -h * 0.25, w * 0.2, h * 0.28);
+
+    // Rear body wide hips
+    ctx.fillStyle = car.dark;
+    ctx.beginPath();
+    ctx.moveTo(-w * 0.5, -h * 0.14);
+    ctx.lineTo(-w * 0.44, -h * 0.62);
+    ctx.lineTo(w * 0.44, -h * 0.62);
+    ctx.lineTo(w * 0.5, -h * 0.14);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = car.body;
+    ctx.beginPath();
+    ctx.moveTo(-w * 0.46, -h * 0.26);
+    ctx.lineTo(-w * 0.4, -h * 0.64);
+    ctx.lineTo(w * 0.4, -h * 0.64);
+    ctx.lineTo(w * 0.46, -h * 0.26);
+    ctx.closePath();
+    ctx.fill();
+
+    // Racing stripe
+    ctx.fillStyle = car.stripe;
+    ctx.fillRect(-w * 0.07, -h * 0.64, w * 0.14, h * 0.38);
+
+    // Cockpit glass & roof
+    ctx.fillStyle = '#0f172a';
+    ctx.beginPath();
+    ctx.moveTo(-w * 0.33, -h * 0.62);
+    ctx.lineTo(-w * 0.22, -h * 0.96);
+    ctx.lineTo(w * 0.22, -h * 0.96);
+    ctx.lineTo(w * 0.33, -h * 0.62);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = car.hi;
+    ctx.fillRect(-w * 0.2, -h * 0.99, w * 0.4, h * 0.07);
+
+    // Rear GT Wing
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(-w * 0.3, -h * 0.72, w * 0.04, h * 0.16);
+    ctx.fillRect(w * 0.26, -h * 0.72, w * 0.04, h * 0.16);
+    ctx.fillStyle = car.dark;
+    ctx.fillRect(-w * 0.46, -h * 0.78, w * 0.92, h * 0.09);
+
+    // Diffuser & Exhaust pipes
+    ctx.fillStyle = '#020617';
+    ctx.fillRect(-w * 0.38, -h * 0.22, w * 0.76, h * 0.12);
+    ctx.fillStyle = '#94a3b8';
+    ctx.fillRect(-w * 0.24, -h * 0.19, w * 0.09, h * 0.07);
+    ctx.fillRect(w * 0.15, -h * 0.19, w * 0.09, h * 0.07);
+
+    // LED Taillights
+    const glow = Math.abs(state.steerAngle) > 0.55 || state.crashTimer > 0;
+    ctx.fillStyle = glow ? '#ff6b6b' : '#ef4444';
+    ctx.fillRect(-w * 0.43, -h * 0.48, w * 0.22, h * 0.11);
+    ctx.fillRect(w * 0.21, -h * 0.48, w * 0.22, h * 0.11);
+    ctx.fillStyle = '#fef08a';
+    ctx.fillRect(-w * 0.4, -h * 0.44, w * 0.06, h * 0.04);
+    ctx.fillRect(w * 0.34, -h * 0.44, w * 0.06, h * 0.04);
+
+    // License plate
+    ctx.fillStyle = '#f8fafc';
+    ctx.fillRect(-w * 0.09, -h * 0.34, w * 0.18, h * 0.08);
+
+    // Exhaust flames (huge blue/cyan during Nitro!)
+    if (state.nitroActive) {
+      const fl = h * (0.28 + Math.random() * 0.28);
+      for (const ex of [-w * 0.195, w * 0.195]) {
+        ctx.fillStyle = '#38bdf8';
+        ctx.beginPath(); ctx.moveTo(ex - w * 0.06, -h * 0.12); ctx.lineTo(ex + w * 0.06, -h * 0.12); ctx.lineTo(ex, -h * 0.12 + fl); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#f0f9ff';
+        ctx.beginPath(); ctx.moveTo(ex - w * 0.03, -h * 0.12); ctx.lineTo(ex + w * 0.03, -h * 0.12); ctx.lineTo(ex, -h * 0.12 + fl * 0.6); ctx.closePath(); ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+
+  function render() {
+    const tr = TRACKS[selTrack];
+    ctx.save();
+    if (state.shake > 0) {
+      ctx.translate((Math.random() - 0.5) * state.shake * 2, (Math.random() - 0.5) * state.shake * 2);
+    }
+
+    const baseSeg = findSeg(state.pos);
+    const basePct = (state.pos % SEG_LEN) / SEG_LEN;
+    const camDepth = state.nitroActive ? 0.68 : 0.84;
+    const camY = baseSeg.y + CAM_H;
+    const horizonY = Math.round(H * 0.42);
+
+    drawSkyAndMountains(tr, horizonY);
+
+    // Pre-bucket traffic & pickups by segment index
+    const tBuckets = new Map();
+    for (const tc of traffic) {
+      const si = Math.floor(((tc.z % trackLen) + trackLen) % trackLen / SEG_LEN);
+      if (!tBuckets.has(si)) tBuckets.set(si, []);
+      tBuckets.get(si).push(tc);
+    }
+    const pBuckets = new Map();
+    for (const pk of pickups) {
+      if (pk.collected) continue;
+      const si = Math.floor(((pk.z % trackLen) + trackLen) % trackLen / SEG_LEN);
+      if (!pBuckets.has(si)) pBuckets.set(si, []);
+      pBuckets.get(si).push(pk);
+    }
+
+    // Project front-to-back to collect visible segments with occlusion
+    let maxY = H;
+    let x = 0;
+    let dx = -(baseSeg.curve * basePct);
+    const vis = [];
+
+    for (let n = 0; n < DRAW_DIST; n++) {
+      const idx = (baseSeg.index + n) % TOTAL_SEGS;
+      const seg = segments[idx];
+      const z1 = n * SEG_LEN - basePct * SEG_LEN;
+      const z2 = (n + 1) * SEG_LEN - basePct * SEG_LEN;
+      if (z2 <= 40) { x += dx; dx += seg.curve; continue; }
+
+      const s1 = camDepth / Math.max(40, z1);
+      const s2 = camDepth / z2;
+      const nextSeg = segments[(idx + 1) % TOTAL_SEGS];
+
+      const x1 = W / 2 + s1 * (x - state.playerX * ROAD_W) * W / 2;
+      const y1 = H / 2 - s1 * (seg.y - camY) * H / 2;
+      const w1 = s1 * ROAD_W * W / 2;
+
+      const x2 = W / 2 + s2 * (x + dx - state.playerX * ROAD_W) * W / 2;
+      const y2 = H / 2 - s2 * (nextSeg.y - camY) * H / 2;
+      const w2 = s2 * ROAD_W * W / 2;
+
+      x += dx;
+      dx += seg.curve;
+
+      if (y1 <= y2 || y2 >= maxY) continue;
+      const clipY = maxY;
+      maxY = Math.min(maxY, y2);
+      vis.push({ seg, idx, x1, y1, w1, x2, y2, w2, s1, s2, clipY });
+    }
+
+    // Fill ground below lowest visible horizon line
+    ctx.fillStyle = tr.grassB;
+    ctx.fillRect(0, horizonY, W, H - horizonY);
+
+    // Draw back-to-front
+    for (let i = vis.length - 1; i >= 0; i--) {
+      const v = vis[i];
+      const alt = Math.floor(v.idx / 3) % 2 === 0;
+
+      // Grass
+      ctx.fillStyle = alt ? tr.grassA : tr.grassB;
+      ctx.fillRect(0, v.y2, W, Math.max(1, v.y1 - v.y2 + 1));
+
+      // Rumble curb
+      drawPoly(v.x1, v.y1, v.w1 * 1.15, v.x2, v.y2, v.w2 * 1.15, alt ? tr.rumbleA : tr.rumbleB);
+      // Road
+      drawPoly(v.x1, v.y1, v.w1, v.x2, v.y2, v.w2, alt ? tr.roadA : tr.roadB);
+
+      // Lane dashes (3 lanes -> 2 dividers)
+      if (alt) {
+        ctx.fillStyle = tr.lane;
+        const lw1 = Math.max(1, v.w1 * 0.026);
+        const lw2 = Math.max(1, v.w2 * 0.026);
+        for (const lPos of [-0.333, 0.333]) {
+          drawPoly(v.x1 + v.w1 * lPos, v.y1, lw1, v.x2 + v.w2 * lPos, v.y2, lw2, tr.lane);
+        }
+      }
+
+      // Checkpoint Finish Arch
+      if (v.seg.isCP) {
+        drawPoly(v.x1, v.y1, v.w1, v.x2, v.y2, v.w2, '#f8fafc');
+        const ph = 900 * v.s2;
+        if (ph > 6) {
+          ctx.fillStyle = '#0f172a';
+          ctx.fillRect(v.x2 - v.w2 * 1.08, v.y2 - ph, v.w2 * 0.08, ph);
+          ctx.fillRect(v.x2 + v.w2 * 1.0, v.y2 - ph, v.w2 * 0.08, ph);
+          ctx.fillStyle = '#facc15';
+          ctx.fillRect(v.x2 - v.w2 * 1.08, v.y2 - ph, v.w2 * 2.16, Math.max(3, ph * 0.24));
+        }
+      }
+
+      // Roadside props
+      for (const pr of v.seg.props) {
+        drawProp(v.x2 + v.w2 * pr.offset, v.y2, v.s2, pr.kind, tr);
+      }
+
+      // Pickups on this segment
+      const pkList = pBuckets.get(v.idx);
+      if (pkList) {
+        for (const pk of pkList) {
+          drawPickup(v.x2 + v.w2 * pk.offset, v.y2, v.s2, pk.kind);
+        }
+      }
+
+      // Traffic cars on this segment
+      const tcList = tBuckets.get(v.idx);
+      if (tcList) {
+        for (const tc of tcList) {
+          drawTrafficCar(v.x2 + v.w2 * tc.offset, v.y2, v.s2, tc.style);
+        }
+      }
+    }
+
+    // Nitro speed lines
+    if (state.nitroActive) {
+      ctx.strokeStyle = 'rgba(186,230,253,0.45)';
+      ctx.lineWidth = 2;
+      for (let i = 0; i < 14; i++) {
+        const a = (i / 14) * Math.PI * 2 + Math.sin(state.time * 12 + i) * 0.1;
+        const r1 = W * 0.28 + Math.random() * 20;
+        const r2 = W * 0.85;
+        ctx.beginPath();
+        ctx.moveTo(W / 2 + Math.cos(a) * r1, H * 0.45 + Math.sin(a) * r1);
+        ctx.lineTo(W / 2 + Math.cos(a) * r2, H * 0.45 + Math.sin(a) * r2);
+        ctx.stroke();
+      }
+    }
+
+    // Player sports car
+    drawPlayerCar();
+
+    // Particles (smoke, gravel, crash sparks)
+    for (const p of particles) {
+      ctx.globalAlpha = Math.max(0, p.life / 0.45);
+      ctx.fillStyle = p.color;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+
+    ctx.restore();
+  }
+
+  // ==================== LOOP ====================
+  buildRoad();
+  spawnTraffic();
+  spawnPickups();
+  let last = performance.now();
+  function loop(ts) {
+    const dt = Math.min(0.05, Math.max(0.001, (ts - last) / 1000));
+    last = ts;
+    update(dt);
+    render();
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
