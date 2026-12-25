@@ -6,6 +6,7 @@
 
 | 游戏 | 说明 | 状态 |
 |---|---|---|
+| [🤠 牛仔接金币](cowboy-gold/) | 左右滑动接金币躲仙人掌，手机触控单文件 | 可玩 |
 | [雷霆战机 thunder-fighter](https://github.com/zhoushuren2186/thunder-fighter) | 竖版卷轴空战弹幕，手机触控 + PWA 离线 | 独立库 |
 | （新游戏往这里加） | 一个游戏一个文件夹，含 index.html 即可玩 | - |
 
