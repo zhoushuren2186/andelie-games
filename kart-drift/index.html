@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="screen-orientation" content="landscape" />
   <meta name="x5-orientation" content="landscape" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -18,6 +18,8 @@
     }
     *, *::before, *::after { box-sizing: border-box; }
     html, body {
+      position: fixed;
+      inset: 0;
       margin: 0;
       padding: 0;
       width: 100%;
@@ -31,6 +33,7 @@
       user-select: none;
       -webkit-touch-callout: none;
       -webkit-tap-highlight-color: transparent;
+      -webkit-text-size-adjust: 100%;
       touch-action: none;
     }
 
@@ -38,10 +41,11 @@
     #app {
       position: fixed;
       top: 0; left: 0;
-      width: 100vw;
-      height: 100dvh;
+      width: 100%;
+      height: 100%;
       overflow: hidden;
       background: #0f2538;
+      touch-action: none;
     }
     @media (orientation: portrait) {
       #app {
@@ -93,6 +97,7 @@
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
+      touch-action: manipulation;
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
       white-space: nowrap;
@@ -186,12 +191,13 @@
     #hudSpeed.boost { color: #7dd3fc; text-shadow: 0 0 10px rgba(56,189,248,0.9); }
     .speed-unit { font-size: 11px; color: #fde047; font-weight: 700; }
 
-    /* SYMMETRIC GAMEPAD CONTROLS — Left & Right sides! */
+    /* USER-ANNOTATED GAMEPAD LAYOUT — Left: ◀ 左转 | Right (bottom→top): ▶ 右转, 道具/氮气, 漂移 */
     #touchControls {
       position: absolute;
       inset: 0;
       pointer-events: none;
       z-index: 18;
+      touch-action: none;
     }
     .pad-left, .pad-right {
       position: absolute;
@@ -199,7 +205,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       pointer-events: none;
     }
     .pad-left {
@@ -209,13 +215,13 @@
       right: max(16px, env(safe-area-inset-right));
     }
 
-    /* Big Symmetric Shoulder / Action Buttons above Left & Right Steer Pads */
+    /* Right-side stacked action buttons (漂移 top, 道具/氮气 middle) */
     .shoulder-btn {
       pointer-events: auto;
-      width: clamp(74px, 14vh, 96px);
-      height: clamp(54px, 10.5vh, 72px);
+      width: clamp(82px, 17vh, 108px);
+      height: clamp(56px, 12.5vh, 74px);
       border-radius: 18px;
-      border: 2.5px solid rgba(255,255,255,0.7);
+      border: 2.5px solid rgba(255,255,255,0.72);
       color: #fff;
       font-weight: 900;
       display: flex;
@@ -231,21 +237,21 @@
       touch-action: none;
     }
     #btnUse {
-      background: rgba(2, 132, 199, 0.78);
-      border-color: rgba(186, 230, 253, 0.85);
+      background: rgba(2, 132, 199, 0.8);
+      border-color: rgba(186, 230, 253, 0.88);
       font-size: 13px;
     }
-    #btnUse .ico { font-size: 19px; line-height: 1.1; }
+    #btnUse .ico { font-size: 19px; line-height: 1.08; }
     #btnUse:disabled {
-      opacity: 0.36;
-      filter: grayscale(0.6);
+      opacity: 0.42;
+      filter: grayscale(0.5);
       box-shadow: 0 2px 6px rgba(0,0,0,0.22);
     }
     #btnUse.ready { animation: pulseGlow 0.85s ease-in-out infinite; }
     #btnUse:active:not(:disabled) { transform: scale(0.92); }
 
     #btnDrift {
-      background: rgba(234, 88, 12, 0.82);
+      background: rgba(234, 88, 12, 0.85);
       border-color: rgba(254, 215, 170, 0.92);
       font-size: 16px;
       letter-spacing: 0.08em;
@@ -267,16 +273,16 @@
       box-shadow: 0 0 30px rgba(250,204,21,1);
     }
 
-    /* HUGE Gamepad Steering Buttons (◀ on Left Edge, ▶ on Right Edge) */
+    /* HUGE Gamepad Steering Buttons (◀ solo on Left Edge, ▶ bottom on Right Edge) */
     .steer-btn {
       pointer-events: auto;
-      width: clamp(92px, 19vh, 126px);
-      height: clamp(82px, 17vh, 112px);
+      width: clamp(92px, 19vh, 122px);
+      height: clamp(78px, 18vh, 108px);
       border-radius: 26px;
-      background: rgba(15, 23, 42, 0.56);
-      border: 3px solid rgba(255,255,255,0.42);
+      background: rgba(15, 23, 42, 0.58);
+      border: 3px solid rgba(255,255,255,0.45);
       color: #ffffff;
-      font-size: clamp(32px, 6.5vh, 46px);
+      font-size: clamp(32px, 6.5vh, 44px);
       font-weight: 900;
       display: flex;
       flex-direction: column;
@@ -449,6 +455,7 @@
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
+      touch-action: manipulation;
     }
     .opt-btn.mode-on { background: #f97316; border-color: #fdba74; color: #fff; }
     .opt-btn.track-on { background: #38bdf8; border-color: #7dd3fc; color: #0f172a; }
@@ -494,6 +501,7 @@
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
+      touch-action: manipulation;
     }
     .pri-btn {
       flex: 1;
@@ -506,6 +514,7 @@
       font-weight: 900;
       box-shadow: 0 3px 0 #a16207;
       cursor: pointer;
+      touch-action: manipulation;
     }
   </style>
 </head>
@@ -553,13 +562,9 @@
       <div id="bannerSub" class="hidden"></div>
     </div>
 
-    <!-- SYMMETRIC GAMEPAD CONTROLS (Left Thumb = ◀ + 氮气/道具, Right Thumb = ▶ + 漂移) -->
+    <!-- USER-ANNOTATED GAMEPAD LAYOUT (Left: ◀ 左转 | Right bottom→top: ▶ 右转, 道具/氮气, 漂移) -->
     <div id="touchControls" class="hidden">
       <div class="pad-left">
-        <button id="btnUse" type="button" class="shoulder-btn" disabled>
-          <span class="ico" id="useIcon">⚡</span>
-          <span id="useLabel">氮气</span>
-        </button>
         <button id="btnLeft" type="button" class="steer-btn" aria-label="左转">
           <span>◀</span>
           <span class="lbl">左转</span>
@@ -570,6 +575,10 @@
         <button id="btnDrift" type="button" class="shoulder-btn">
           <span>漂移</span>
           <span class="sub" id="driftSub">按住甩尾</span>
+        </button>
+        <button id="btnUse" type="button" class="shoulder-btn" disabled>
+          <span class="ico" id="useIcon">⚡</span>
+          <span id="useLabel">氮气</span>
         </button>
         <button id="btnRight" type="button" class="steer-btn" aria-label="右转">
           <span>▶</span>
@@ -619,8 +628,8 @@
             </div>
           </div>
           <div class="tips span2">
-            双手握持：左手 <b>◀ 左转 / 道具氮气</b> · 右手 <b>▶ 右转 / 漂移</b><br />
-            转向中按住<b>漂移</b>擦蓝/橙火花 · 松开自动<b>小喷</b>（竖拿也会自动横屏）
+            左手：<b>◀ 左转</b> · 右手：<b>漂移 / 道具氮气 / ▶ 右转</b><br />
+            转向中按住<b>漂移</b>擦蓝/橙火花 · 松开自动<b>小喷</b>（竖拿自动横屏）
           </div>
         </div>
       </div>
@@ -950,7 +959,38 @@
   }
   window.addEventListener('resize', () => setTimeout(resize, 40));
   window.addEventListener('orientationchange', () => setTimeout(resize, 120));
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', () => setTimeout(resize, 30));
+    window.visualViewport.addEventListener('scroll', () => {
+      if (window.scrollX !== 0 || window.scrollY !== 0) window.scrollTo(0, 0);
+    });
+  }
   resize();
+
+  // Bulletproof iOS Safari anti-zoom / anti-shrink guard on rapid multi-touch tapping
+  ['gesturestart', 'gesturechange', 'gestureend', 'dblclick'].forEach((evt) => {
+    document.addEventListener(evt, (e) => e.preventDefault(), { passive: false });
+  });
+  document.addEventListener('touchstart', (e) => {
+    if (e.touches && e.touches.length > 1) {
+      e.preventDefault();
+      return;
+    }
+    const target = e.target;
+    if (target && (target.id === 'gameCanvas' || target.closest?.('#touchControls'))) {
+      e.preventDefault();
+    }
+  }, { passive: false });
+  let lastTouchEnd = 0;
+  document.addEventListener('touchend', (e) => {
+    const now = Date.now();
+    const target = e.target;
+    const isGameCtrl = target && (target.id === 'gameCanvas' || target.closest?.('#touchControls'));
+    if (isGameCtrl || (now - lastTouchEnd <= 350 && !target?.closest?.('a, button.chip-btn, button.opt-btn, button.start-btn, button.pri-btn, button.sec-btn'))) {
+      e.preventDefault();
+    }
+    lastTouchEnd = now;
+  }, { passive: false });
 
   // Fullscreen & Orientation Lock button
   btnFull.addEventListener('click', async () => {
@@ -1296,7 +1336,7 @@
       k.charge = Math.min(100, k.charge + (k.driftLv === 2 ? 54 : 36) * dt);
       if (k.charge >= 100 && k.items.length < 2 && selMode === 'speed') {
         k.charge = 0; k.items.push('nitro');
-        if (k.isPlayer) { sfx.item(); vibrate(22); showBanner('获得氮气!', '点左侧氮气喷射', 0.75); }
+        if (k.isPlayer) { sfx.item(); vibrate(22); showBanner('获得氮气!', '点右侧氮气喷射', 0.75); }
       }
       k.ang += (k.driftDir * 1.4 + steer * 1.55) * dt;
     } else {
